@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para mi niña Daniela ♡ [PRUEBA]</title>
+
+<style>
+:root {
+  --pink:#ffb6d5;
+  --light:#fff0f7;
+  --dark:#e75c9c;
+  --purple:#e7d4ff;
+  --text:#a64d79;
+}
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body {
+  min-height:100vh;
+  font-family:'Trebuchet MS',sans-serif;
+  background:linear-gradient(145deg,#ffe4f0,#fff7fb,#f1e4ff);
+  color:var(--text);
+  overflow-x:hidden;
+}
+
+button {font-family:inherit;}
+
+.decoracion {
+  position:fixed;
+  pointer-events:none;
+  z-index:0;
+  opacity:.65;
+  font-size:25px;
+}
+
+.d1 {top:5%;left:5%}
+.d2 {top:22%;right:5%}
+.d3 {bottom:12%;left:4%}
+.d4 {bottom:5%;right:7%}
+
+/* PORTADA DE ENTRADA */
+#pantallaEntrada {
+  position:fixed;
+  inset:0;
+  z-index:100;
+  background:linear-gradient(145deg,#f9c5df,#ffeaf4,#eadbff);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:25px;
+}
+
+.entrada-texto span {
+  font-size:13px;
+  letter-spacing:2px;
+}
+
+.entrada-texto h1 {
+  font-size:29px;
+  margin:20px 0;
+  color:#df5596;
+}
+
+.entrada-texto p {
+  font-size:15px;
+  line-height:1.6;
+}
+
+.puerta-grande {
+  position:relative;
+  width:190px;
+  height:310px;
+  margin:30px auto 0;
+  border:9px solid #fff1f7;
+  border-radius:12px 12px 4px 4px;
+  background:linear-gradient(90deg,#bd315f,#f16d9f,#c73870);
+  box-shadow:0 12px 30px #a83d7055;
+  color:white;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  gap:22px;
+  cursor:pointer;
+  transform-origin:left center;
+  transition:transform 1.2s ease;
+}
+
+.puerta-grande::before {
+  content:"🎀";
+  font-size:48px;
+}
+
+.puerta-grande.abierta {
+  transform:perspective(900px) rotateY(-105deg);
+}
+
+.numero-puerta {
+  font-size:14px;
+  letter-spacing:2px;
+}
+
+.nombre-puerta {
+  font-size:20px;
+  font-weight:bold;
+}
+
+.picaporte {
+  position:absolute;
+  right:13px;
+  top:50%;
+  width:13px;
+  height:13px;
+  background:#ffe58b;
+  border-radius:50%;
+}
+
+.texto-puerta {
+  margin-top:24px;
+  animation:flotar 1.5s infinite;
+}
+
+/* CONTENEDOR */
+.contenedor {
+  position:relative;
+  z-index:1;
+  max-width:650px;
+  margin:auto;
+  padding:25px 16px 45px;
+  text-align:center;
+}
+
+.etiqueta {
+  display:inline-block;
+  padding:9px 18px;
+  background:white;
+  border-radius:30px;
+  font-size:13px;
+  box-shadow:0 4px 12px #e9a9c655;
+}
+
+h1 {
+  margin-top:22px;
+  font-size:clamp(29px,8vw,42px);
+  color:#e75c9c;
+  line-height:1.2;
+}
+
+.subtitulo {
+  margin:14px auto;
+  font-size:15px;
+  line-height:1.7;
+}
+
+.dedicatoria-superior {
+  margin:23px 0;
+  padding:17px;
+  background:#fff8fc;
+  border:2px solid white;
+  border-radius:22px;
+  box-shadow:0 5px 15px #e8a5c533;
+}
+
+.dedicatoria-superior h2 {
+  color:#e65a9d;
+  font-family:cursive;
+  font-size:31px;
+}
+
+.dedicatoria-superior p {
+  color:#b66c91;
+  font-size:12px;
+  margin-top:5px;
+}
+
+.personaje {
+  font-size:65px;
+  margin:20px auto;
+  animation:flotar 3s infinite ease-in-out;
+}
+
+@keyframes flotar {
+  0%,100% {transform:translateY(0)}
+  50% {transform:translateY(-9px)}
+}
+
+/* CALENDARIO */
+.calendario {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+  margin-top:27px;
+}
+
+.puerta {
+  min-width:0;
+  min-height:125px;
+  border:4px solid white;
+  border-radius:19px;
+  padding:8px 3px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  gap:5px;
+  color:white;
+  box-shadow:0 5px 12px #d985ae44;
+  transition:transform .25s;
+  position:relative;
+  overflow:hidden;
+}
+
+.puerta:nth-child(4n+1) {background:linear-gradient(145deg,#ff9fc9,#ec659f);}
+.puerta:nth-child(4n+2) {background:linear-gradient(145deg,#e6c6ff,#bb8de8);}
+.puerta:nth-child(4n+3) {background:linear-gradient(145deg,#ffc6d7,#f48aaf);}
+.puerta:nth-child(4n) {background:linear-gradient(145deg,#f9c5a8,#e99bb0);}
+
+.puerta:active:not(:disabled) {transform:scale(.95);}
+.puerta:disabled {opacity:1;cursor:default;}
+
+.icono {font-size:28px;}
+.numero {font-size:31px;font-weight:bold;text-shadow:0 2px 4px #9d477766;}
+.estado {font-size:10px;letter-spacing:1px;font-weight:bold;}
+.contador {
+  font-size:10px;
+  font-weight:bold;
+  background:#a9437766;
+  border-radius:20px;
+  padding:5px 6px;
+  white-space:nowrap;
+}
+
+.final {
+  margin-top:30px;
+  padding:20px;
+  background:#ffffff99;
+  border-radius:20px;
+  line-height:1.8;
+  font-size:14px;
+}
+
+/* MODAL */
+.modal {
+  position:fixed;
+  inset:0;
+  background:#58243f99;
+  display:none;
+  justify-content:center;
+  align-items:center;
+  padding:18px;
+  z-index:200;
+}
+
+.modal.activo {display:flex;}
+
+.contenido-modal {
+  position:relative;
+  background:#fff7fb;
+  width:100%;
+  max-width:440px;
+  max-height:90vh;
+  overflow-y:auto;
+  border:5px solid white;
+  border-radius:28px;
+  padding:27px 20px;
+  box-shadow:0 10px 40px #63234244;
+  animation:aparecer .3s ease;
+}
+
+@keyframes aparecer {
+  from {opacity:0;transform:scale(.8)}
+  to {opacity:1;transform:scale(1)}
+}
+
+.cerrar {
+  position:absolute;
+  right:13px;
+  top:12px;
+  border:none;
+  background:#ffe0ed;
+  color:#a64d79;
+  border-radius:50%;
+  width:35px;
+  height:35px;
+  font-size:22px;
+  cursor:pointer;
+  z-index:10;
+}
+
+.puerta-dia-contenedor {
+  text-align:center;
+  padding:15px 0;
+}
+
+.puerta-dia-contenedor h2 {
+  font-size:20px;
+  margin-bottom:10px;
+  color:#df5596;
+}
+
+.puerta-dia-contenedor .puerta-grande {
+  width:155px;
+  height:245px;
+  margin-top:20px;
+}
+
+#avisoPuerta {
+  margin-top:20px;
+  font-size:14px;
+  line-height:1.6;
+}
+
+#detalleSorpresa {
+  text-align:left;
+  padding-top:22px;
+}
+
+.modal-icono {
+  font-size:48px;
+  margin-bottom:10px;
+  text-align:center;
+}
+
+.modal h2 {
+  color:#e75c9c;
+  margin-bottom:14px;
+  font-size:23px;
+  text-align:center;
+}
+
+.mensaje {
+  line-height:1.85;
+  font-size:15px;
+  white-space:pre-line;
+  color:#965a7b;
+}
+
+.boton {
+  margin-top:18px;
+  padding:11px 22px;
+  border:none;
+  border-radius:30px;
+  background:#f477ad;
+  color:white;
+  font-size:14px;
+  cursor:pointer;
+}
+
+.boton-secundario {
+  background:#c996eb;
+  margin-left:8px;
+}
+
+/* =========================================
+   ROMPECABEZAS UN POCO DIFÍCIL (4x4)
+========================================= */
+.puzzle-box {
+  margin-top:16px;
+  background:#fff;
+  border:2px solid #ffd6e8;
+  border-radius:20px;
+  padding:14px;
+  text-align:center;
+}
+
+.puzzle-info {
+  font-size:12.5px;
+  color:#b05884;
+  margin-bottom:10px;
+  line-height:1.5;
+}
+
+.puzzle-controles {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:8px;
+  margin-bottom:12px;
+}
+
+.btn-mini {
+  border:none;
+  background:#ffe3f0;
+  color:#b8497e;
+  font-size:12px;
+  font-weight:bold;
+  padding:7px 12px;
+  border-radius:20px;
+  cursor:pointer;
+}
+
+.btn-mini:hover {background:#ffd0e6;}
+
+.puzzle-grid {
+  width:100%;
+  max-width:320px;
+  aspect-ratio:1/1;
+  margin:0 auto;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  grid-template-rows:repeat(4,1fr);
+  gap:3px;
+  background:#f7cfe2;
+  padding:4px;
+  border-radius:14px;
+  user-select:none;
+}
+
+.pieza {
+  border:1.5px solid rgba(255,255,255,0.85);
+  border-radius:6px;
+  cursor:pointer;
+  background-size:400% 400%;
+  transition:transform .15s, box-shadow .15s, border-color .15s;
+  position:relative;
+}
+
+.pieza.seleccionada {
+  transform:scale(0.94);
+  border-color:#ff2e88;
+  box-shadow:0 0 0 3px #ff85ba88;
+  z-index:2;
+}
+
+.puzzle-estado {
+  margin-top:10px;
+  font-size:13px;
+  font-weight:bold;
+  color:#d94b8c;
+  min-height:20px;
+}
+
+.foto-armada-preview {
+  display:none;
+  margin-top:12px;
+  border-radius:14px;
+  overflow:hidden;
+  border:3px solid #ffb6d5;
+}
+
+.foto-armada-preview img {
+  width:100%;
+  max-height:240px;
+  object-fit:cover;
+  display:block;
+}
+
+/* =========================================
+   TABLILLA CON NEBLINA PARA LIMPIAR
+========================================= */
+.vale-neblina-wrap {
+  margin-top:20px;
+  position:relative;
+  border-radius:20px;
+  overflow:hidden;
+  border:3px dashed #f477ad;
+  background:linear-gradient(145deg,#fff5fa,#f6ebff);
+  box-shadow:0 8px 20px #e59bc033;
+}
+
+.vale-contenido {
+  padding:20px 16px;
+  text-align:center;
+  color:#8f3d68;
+}
+
+.vale-badge {
+  display:inline-block;
+  background:#ffe0ee;
+  color:#d64587;
+  font-size:11px;
+  font-weight:bold;
+  letter-spacing:1.2px;
+  padding:5px 12px;
+  border-radius:20px;
+  margin-bottom:10px;
+}
+
+.vale-titulo {
+  font-size:19px;
+  font-weight:bold;
+  color:#e24e92;
+  margin-bottom:10px;
+}
+
+.vale-texto {
+  font-size:14.5px;
+  line-height:1.75;
+  color:#8c426a;
+}
+
+.capa-neblina {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  touch-action:none;
+  cursor:grab;
+  transition:opacity .6s ease;
+  z-index:4;
+}
+
+.capa-neblina:active {cursor:grabbing;}
+
+.capa-neblina.limpiada {
+  opacity:0;
+  pointer-events:none;
+}
+
+.hint-neblina {
+  position:absolute;
+  bottom:8px;
+  left:50%;
+  transform:translateX(-50%);
+  background:rgba(255,255,255,0.88);
+  color:#b64b80;
+  font-size:11.5px;
+  font-weight:bold;
+  padding:4px 12px;
+  border-radius:20px;
+  z-index:5;
+  pointer-events:none;
+  white-space:nowrap;
+  transition:opacity .4s ease;
+}
+
+.hint-neblina.oculto {opacity:0;}
+
+@media(max-width:380px) {
+  .calendario {gap:8px}
+  .puerta {min-height:112px}
+  .numero {font-size:27px}
+  .contador {font-size:9px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="decoracion d1">🎀</div>
+<div class="decoracion d2">💗</div>
+<div class="decoracion d3">⭐</div>
+<div class="decoracion d4">🌸</div>
+
+<!-- PORTADA -->
+<div id="pantallaEntrada">
+  <div class="entrada-texto">
+    <span>🎀 UNA SORPRESA PARA TI 🎀</span>
+    <h1>Bienvenida, mi niña Daniela</h1>
+    <p>
+      He preparado algo muy especial para ti.<br>
+      Toca la puerta para descubrirlo. 💗
+    </p>
+  </div>
+
+  <button class="puerta-grande" id="puertaEntrada">
+    <span class="numero-puerta">BIENVENIDA</span>
+    <span class="nombre-puerta">Mi amor ♡</span>
+    <span class="picaporte"></span>
+  </button>
+
+  <p class="texto-puerta">🚪 Toca para abrir 🚪</p>
+</div>
+
+<!-- CALENDARIO -->
+<main class="contenedor" id="calendarioPrincipal">
+  <div class="etiqueta">🎄 17 DÍAS DE AMOR 🎄</div>
+
+  <h1>
+    Calendario de Adviento<br>
+    para ti, mi niña Daniela ♡
+  </h1>
+
+  <p class="subtitulo">
+    Preparé algo muy especial para ti.<br>
+    Una sorpresita por cada día hasta Navidad. 💗
+  </p>
+
+  <div class="personaje">🎀🐱</div>
+
+  <div class="dedicatoria-superior">
+    <h2>Preciosa ♡</h2>
+    <p>Un diciembre creado especialmente para ti 🎀</p>
+  </div>
+
+  <h3>Elige una puertita, mi amor 💕</h3>
+
+  <section class="calendario" id="calendario"></section>
+
+  <div class="final">
+    💌 Cada día tiene una sorpresa esperándote.
+    <br>
+    Con muchísimo cariño. 🎀
+  </div>
+</main>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+  <div class="contenido-modal">
+    <button class="cerrar" onclick="cerrarModal()">×</button>
+
+    <div id="puertaDiaContenedor" class="puerta-dia-contenedor">
+      <h2>🎀 Una sorpresa para ti 🎀</h2>
+
+      <button id="puertaDia" class="puerta-grande">
+        <span class="numero-puerta">UNA SORPRESA</span>
+        <span class="nombre-puerta">Para ti 💗</span>
+        <span class="picaporte"></span>
+      </button>
+
+      <p id="avisoPuerta">Toca para descubrirla 💕</p>
+    </div>
+
+    <div id="detalleSorpresa" style="display:none">
+      <div class="modal-icono" id="modalIcono">🎀</div>
+      <h2 id="modalTitulo">Día</h2>
+      <p class="mensaje" id="modalMensaje"></p>
+
+      <!-- CONTENEDOR EXTRA PARA PUERTA 9 -->
+      <div id="extraPuerta9" style="display:none">
+        <div class="puzzle-box">
+          <div class="puzzle-info">
+            🧩 <strong>Rompecabezas 4×4 (16 piezas):</strong> toca una pieza y luego otra para intercambiarlas. ¡Las piezas no están numeradas para hacerlo más emocionante!
+          </div>
+
+          <div class="puzzle-controles">
+            <label class="btn-mini">
+              📷 Subir foto
+              <input type="file" id="inputFotoPuzzle" accept="image/*" style="display:none">
+            </label>
+            <button type="button" class="btn-mini" onclick="reiniciarPuzzle()">🔀 Mezclar de nuevo</button>
+          </div>
+
+          <div class="puzzle-grid" id="puzzleGrid"></div>
+          <div class="puzzle-estado" id="puzzleEstado"></div>
+
+          <div class="foto-armada-preview" id="fotoArmadaPreview">
+            <img id="imgArmadaCompleta" alt="Recuerdito armado">
+          </div>
+        </div>
+
+        <div class="vale-neblina-wrap" id="valeNeblinaWrap">
+          <div class="vale-contenido">
+            <span class="vale-badge">✨ VALE ESPECIAL ✨</span>
+            <div class="vale-titulo">🎟️ Vale Sin Fecha Límite</div>
+            <p class="vale-texto">
+              Sabes algo que me gusta? Verte feliz cuando estas feliz se te resplandecen esos cachetitos bien bonitos te vez muy preciosa voy hacer lo q este a mi alcanze siempre para verte igual de feliz.<br><br>
+              Parte de eso Aqui tienes un vale sin fecha limite para hacerte todas las tareas por el resto de la universidad siempre y xuando este en mi poder de hacerlo quuero que depas q te amo mucho. 💗
+            </p>
+          </div>
+          <canvas id="canvasNeblina" class="capa-neblina"></canvas>
+          <div class="hint-neblina" id="hintNeblina">🌫️ Pasa tu dedo aquí para limpiar la neblina</div>
+        </div>
+      </div>
+
+      <div style="text-align:center">
+        <button class="boton" onclick="cerrarModal()">Cerrar 💗</button>
+        <button class="boton boton-secundario" id="btnResetPrueba9" style="display:none" onclick="resetearTodoPuerta9()">Repetir prueba 🔄</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =========================================
+   1. CONFIGURACIÓN
+========================================= */
+const ZONA_HORARIA_NOVIA = "America/Tegucigalpa";
+
+// Puedes poner aquí la URL directa de su foto o subirla desde el botón "Subir foto"
+let URL_FOTO_PUZZLE = crearImagenRespaldoSVG();
+
+const decoraciones = [
+  "🎀","💗","🎁","🌸","🐱",
+  "💕","⭐","🧸","💝","🌷",
+  "🎀","💖","🎁","🐱","✨",
+  "💗","🎄"
+];
+
+/* =========================================
+   2. MODO PRUEBA: PUERTA 9 ABIERTA HOY
+========================================= */
+const diasPreparados = new Set([8, 9]);
+
+const sorpresas = {
+  8: {
+    dia: 8,
+    icono: "💌",
+    titulo: "Día 1 - Mi niña Daniela ♡",
+    mensaje: `Hoy empieza la misión: hacer que diciembre sea igual de bonito que tú. Espera… que esto apenas arranca. 💗
+
+Quiero decirte lo mucho que te amo y lo mucho que deseo tenerte a mi lado.
+
+No soy tan expresivo, pero sabes que tú me has enseñado a serlo. Tú sacas esa parte de mí.
+
+Por lo linda que eres, quiero que sepas que estoy muy feliz de compartir contigo esta Navidad juntos.
+
+Durante los próximos días te diré todas las razones por las que quiero que te quedes conmigo para siempre.
+
+Te amo mucho, mi amor. Cada día te pones más linda. ❤️
+
+ATT: Ángel ♡`
+  },
+  9: {
+    dia: 9,
+    icono: "🧩",
+    titulo: "Puerta 9 - Querida doctora ♡",
+    mensaje: `Querida doctora
+
+Aqui un recuerdito de nosotros armalo y ve lo preciosos q nos vemos
+Te amo mucho`
+  }
+};
+
+function obtenerFechaHonduras() {
+  const partes = new Intl.DateTimeFormat("en-GB", {
+    timeZone: ZONA_HORARIA_NOVIA,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hourCycle: "h23"
+  }).formatToParts(new Date());
+
+  const valor = tipo => Number(partes.find(p => p.type === tipo).value);
+
+  return {
+    anio: valor("year"),
+    mes: valor("month"),
+    dia: valor("day"),
+    hora: valor("hour"),
+    minuto: valor("minute"),
+    segundo: valor("second")
+  };
+}
+
+function fechaApertura(dia) {
+  return Date.UTC(2026, 11, dia, 6, 0, 0);
+}
+
+// En modo prueba, el día 9 se habilita desde el día 8
+function puedeAbrir(dia) {
+  const fecha = obtenerFechaHonduras();
+  if (dia === 9 && fecha.anio === 2026 && fecha.mes === 12 && fecha.dia >= 8) {
+    return true;
+  }
+  return (
+    fecha.anio === 2026 &&
+    fecha.mes === 12 &&
+    fecha.dia >= dia &&
+    diasPreparados.has(dia) &&
+    Boolean(sorpresas[dia])
+  );
+}
+
+function tiempoRestante(dia) {
+  const diferencia = fechaApertura(dia) - Date.now();
+  if (diferencia <= 0) return null;
+
+  const segundos = Math.floor(diferencia / 1000);
+  const dias = Math.floor(segundos / 86400);
+  const horas = Math.floor((segundos % 86400) / 3600);
+  const minutos = Math.floor((segundos % 3600) / 60);
+  const seg = segundos % 60;
+
+  return `${dias}d ${String(horas).padStart(2, "0")}:` +
+         `${String(minutos).padStart(2, "0")}:` +
+         `${String(seg).padStart(2, "0")}`;
+}
+
+const calendario = document.getElementById("calendario");
+
+for (let dia = 8; dia <= 24; dia++) {
+  const indice = dia - 8;
+  const puerta = document.createElement("button");
+  puerta.className = "puerta";
+  puerta.id = `puerta-${dia}`;
+
+  puerta.innerHTML = `
+    <span class="icono">${decoraciones[indice]}</span>
+    <span class="numero">${dia}</span>
+    <span class="estado" id="estado-${dia}">SORPRESA</span>
+    <span class="contador" id="contador-${dia}">🎀</span>
+  `;
+
+  calendario.appendChild(puerta);
+}
+
+function actualizarContadores() {
+  for (let dia = 8; dia <= 24; dia++) {
+    const puerta = document.getElementById(`puerta-${dia}`);
+    const contador = document.getElementById(`contador-${dia}`);
+    const estado = document.getElementById(`estado-${dia}`);
+    const disponible = puedeAbrir(dia);
+
+    if (disponible) {
+      contador.textContent = dia === 9 ? "🧪 Prueba lista" : "🎀 Disponible";
+      estado.textContent = "ABRIR 💗";
+      puerta.disabled = false;
+      puerta.onclick = () => abrirSorpresa(sorpresas[dia]);
+    } else {
+      const restante = tiempoRestante(dia);
+      puerta.disabled = true;
+      puerta.onclick = null;
+      estado.textContent = "SORPRESA";
+      contador.textContent = restante ? restante : "🎀 Sorpresa";
+    }
+  }
+}
+
+actualizarContadores();
+setInterval(actualizarContadores, 1000);
+
+function abrirSorpresa(sorpresa) {
+  if (!puedeAbrir(sorpresa.dia)) return;
+
+  const modal = document.getElementById("modal");
+  const puerta = document.getElementById("puertaDia");
+  const contenedor = document.getElementById("puertaDiaContenedor");
+  const detalle = document.getElementById("detalleSorpresa");
+  const aviso = document.getElementById("avisoPuerta");
+
+  modal.classList.add("activo");
+  puerta.classList.remove("abierta");
+  contenedor.style.display = "block";
+  detalle.style.display = "none";
+  puerta.onclick = null;
+  puerta.disabled = false;
+  aviso.textContent = "Toca para descubrir tu sorpresa 💗";
+
+  puerta.onclick = () => {
+    if (!puedeAbrir(sorpresa.dia)) return;
+    puerta.onclick = null;
+    puerta.classList.add("abierta");
+    aviso.textContent = "¡Una sorpresa solo para ti! 💕";
+
+    setTimeout(() => {
+      contenedor.style.display = "none";
+      detalle.style.display = "block";
+
+      document.getElementById("modalIcono").textContent = sorpresa.icono;
+      document.getElementById("modalTitulo").textContent = sorpresa.titulo;
+      document.getElementById("modalMensaje").textContent = sorpresa.mensaje;
+
+      const extra9 = document.getElementById("extraPuerta9");
+      const btnReset = document.getElementById("btnResetPrueba9");
+
+      if (sorpresa.dia === 9) {
+        extra9.style.display = "block";
+        btnReset.style.display = "inline-block";
+        reiniciarPuzzle();
+        requestAnimationFrame(() => inicializarNeblina());
+      } else {
+        extra9.style.display = "none";
+        btnReset.style.display = "none";
+      }
+    }, 1100);
+  };
+}
+
+function cerrarModal() {
+  document.getElementById("modal").classList.remove("activo");
+}
+
+document.getElementById("puertaEntrada").onclick = function() {
+  this.classList.add("abierta");
+  setTimeout(() => {
+    document.getElementById("pantallaEntrada").style.display = "none";
+  }, 1100);
+};
+
+document.getElementById("modal").addEventListener("click", e => {
+  if (e.target.id === "modal") cerrarModal();
+});
+
+/* =========================================
+   LÓGICA DEL ROMPECABEZAS 4x4 (16 PIEZAS)
+========================================= */
+const TOTAL_PIEZAS = 16;
+let ordenActual = [];
+let piezaSeleccionada = null;
+let movimientosPuzzle = 0;
+
+function crearImagenRespaldoSVG() {
+  const svg = `
+  <svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+    <defs>
+      <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#ffd6e8"/>
+        <stop offset="50%" stop-color="#fff0f7"/>
+        <stop offset="100%" stop-color="#e5ccff"/>
+      </linearGradient>
+    </defs>
+    <rect width="600" height="600" fill="url(#bg)"/>
+    <circle cx="110" cy="110" r="55" fill="#ffb3d4" opacity="0.5"/>
+    <circle cx="495" cy="120" r="65" fill="#d9b8ff" opacity="0.5"/>
+    <circle cx="510" cy="490" r="70" fill="#ffc2dc" opacity="0.5"/>
+    <text x="300" y="135" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-size="34" font-weight="bold" fill="#d84b8c">Nuestra Foto ♡</text>
+    <text x="300" y="175" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-size="20" fill="#a5537c">Sube su foto con el botón de arriba</text>
+    <!-- Siluetas tiernas -->
+    <circle cx="235" cy="310" r="68" fill="#ff9bc7"/>
+    <circle cx="365" cy="320" r="64" fill="#c79cf5"/>
+    <path d="M150 475 Q235 390 315 475 Z" fill="#ff84ba"/>
+    <path d="M285 475 Q365 395 450 475 Z" fill="#b786eb"/>
+    <text x="300" y="535" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-size="26" font-weight="bold" fill="#c93e7f">Ángel &amp; Daniela ✨</text>
+  </svg>`;
+  return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+}
+
+function mezclarArray(arr) {
+  const copia = [...arr];
+  for (let i = copia.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copia[i], copia[j]] = [copia[j], copia[i]];
+  }
+  return copia;
+}
+
+function reiniciarPuzzle() {
+  piezaSeleccionada = null;
+  movimientosPuzzle = 0;
+  document.getElementById("fotoArmadaPreview").style.display = "none";
+  document.getElementById("imgArmadaCompleta").src = URL_FOTO_PUZZLE;
+
+  const resuelto = Array.from({ length: TOTAL_PIEZAS }, (_, i) => i);
+  do {
+    ordenActual = mezclarArray(resuelto);
+  } while (ordenActual.every((val, idx) => val === idx));
+
+  renderizarPuzzle();
+  actualizarEstadoPuzzle();
+}
+
+function renderizarPuzzle() {
+  const grid = document.getElementById("puzzleGrid");
+  grid.innerHTML = "";
+
+  ordenActual.forEach((piezaOriginalIdx, posicionActualIdx) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "pieza";
+    if (piezaSeleccionada === posicionActualIdx) {
+      btn.classList.add("seleccionada");
+    }
+
+    const fila = Math.floor(piezaOriginalIdx / 4);
+    const col = piezaOriginalIdx % 4;
+    const posX = (col / 3) * 100;
+    const posY = (fila / 3) * 100;
+
+    btn.style.backgroundImage = `url("${URL_FOTO_PUZZLE}")`;
+    btn.style.backgroundPosition = `${posX}% ${posY}%`;
+
+    btn.onclick = () => manejarClickPieza(posicionActualIdx);
+    grid.appendChild(btn);
+  });
+}
+
+function manejarClickPieza(idx) {
+  if (piezaSeleccionada === null) {
+    piezaSeleccionada = idx;
+    renderizarPuzzle();
+    return;
+  }
+
+  if (piezaSeleccionada === idx) {
+    piezaSeleccionada = null;
+    renderizarPuzzle();
+    return;
+  }
+
+  [ordenActual[piezaSeleccionada], ordenActual[idx]] = [ordenActual[idx], ordenActual[piezaSeleccionada]];
+  piezaSeleccionada = null;
+  movimientosPuzzle++;
+
+  renderizarPuzzle();
+  actualizarEstadoPuzzle();
+}
+
+function piezasCorrectas() {
+  return ordenActual.reduce((acc, val, idx) => acc + (val === idx ? 1 : 0), 0);
+}
+
+function actualizarEstadoPuzzle() {
+  const correctas = piezasCorrectas();
+  const estadoEl = document.getElementById("puzzleEstado");
+
+  if (correctas === TOTAL_PIEZAS) {
+    estadoEl.textContent = `¡Lo lograste, mi doctora preciosa! ✨ (${movimientosPuzzle} movimientos)`;
+    document.getElementById("fotoArmadaPreview").style.display = "block";
+  } else {
+    estadoEl.textContent = `Piezas encajadas: ${correctas}/${TOTAL_PIEZAS} · Movimientos: ${movimientosPuzzle}`;
+  }
+}
+
+document.getElementById("inputFotoPuzzle").addEventListener("change", function(e) {
+  const archivo = e.target.files[0];
+  if (!archivo) return;
+  const lector = new FileReader();
+  lector.onload = function(ev) {
+    URL_FOTO_PUZZLE = ev.target.result;
+    reiniciarPuzzle();
+  };
+  lector.readAsDataURL(archivo);
+});
+
+/* =========================================
+   NEBLINA INTERACTIVA EN EL VALE
+========================================= */
+function inicializarNeblina() {
+  const wrap = document.getElementById("valeNeblinaWrap");
+  const canvas = document.getElementById("canvasNeblina");
+  const hint = document.getElementById("hintNeblina");
+
+  canvas.classList.remove("limpiada");
+  hint.classList.remove("oculto");
+
+  const rect = wrap.getBoundingClientRect();
+  const ancho = Math.max(260, Math.floor(rect.width));
+  const alto = Math.max(190, Math.floor(rect.height));
+
+  canvas.width = ancho;
+  canvas.height = alto;
+
+  const ctx = canvas.getContext("2d");
+  ctx.globalCompositeOperation = "source-over";
+
+  // Capa de neblina suave y densa
+  const grad = ctx.createLinearGradient(0, 0, ancho, alto);
+  grad.addColorStop(0, "rgba(244, 236, 255, 0.96)");
+  grad.addColorStop(0.5, "rgba(255, 240, 248, 0.97)");
+  grad.addColorStop(1, "rgba(235, 224, 252, 0.96)");
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, ancho, alto);
+
+  // Nubes de neblina extra
+  for (let i = 0; i < 28; i++) {
+    const cx = Math.random() * ancho;
+    const cy = Math.random() * alto;
+    const r = 28 + Math.random() * 45;
+    const nube = ctx.createRadialGradient(cx, cy, 4, cx, cy, r);
+    nube.addColorStop(0, "rgba(255, 255, 255, 0.65)");
+    nube.addColorStop(1, "rgba(255, 255, 255, 0)");
+    ctx.fillStyle = nube;
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  let limpiando = false;
+  let terminada = false;
+
+  function obtenerCoordenadas(e) {
+    const r = canvas.getBoundingClientRect();
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+    return {
+      x: ((clientX - r.left) / r.width) * canvas.width,
+      y: ((clientY - r.top) / r.height) * canvas.height
+    };
+  }
+
+  function limpiarEnPunto(e) {
+    if (terminada) return;
+    hint.classList.add("oculto");
+    const pt = obtenerCoordenadas(e);
+
+    ctx.save();
+    ctx.globalCompositeOperation = "destination-out";
+    const pincel = ctx.createRadialGradient(pt.x, pt.y, 6, pt.x, pt.y, 30);
+    pincel.addColorStop(0, "rgba(0, 0, 0, 1)");
+    pincel.addColorStop(0.7, "rgba(0, 0, 0, 0.75)");
+    pincel.addColorStop(1, "rgba(0, 0, 0, 0)");
+    ctx.fillStyle = pincel;
+    ctx.beginPath();
+    ctx.arc(pt.x, pt.y, 30, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    verificarPorcentajeLimpio();
+  }
+
+  function verificarPorcentajeLimpio() {
+    const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+    let transparentes = 0;
+    let total = 0;
+
+    // Muestreo rápido cada 16 píxeles
+    for (let i = 3; i < imgData.length; i += 64) {
+      total++;
+      if (imgData[i] < 90) transparentes++;
+    }
+
+    if (transparentes / total > 0.58) {
+      terminada = true;
+      canvas.classList.add("limpiada");
+    }
+  }
+
+  canvas.onpointerdown = e => {
+    limpiando = true;
+    limpiarEnPunto(e);
+  };
+
+  canvas.onpointermove = e => {
+    if (!limpiando) return;
+    limpiarEnPunto(e);
+  };
+
+  window.addEventListener("pointerup", () => {
+    limpiando = false;
+  }, { once: false });
+
+  canvas.addEventListener("touchstart", e => {
+    e.preventDefault();
+    limpiando = true;
+    limpiarEnPunto(e);
+  }, { passive: false });
+
+  canvas.addEventListener("touchmove", e => {
+    e.preventDefault();
+    if (!limpiando) return;
+    limpiarEnPunto(e);
+  }, { passive: false });
+}
+
+function resetearTodoPuerta9() {
+  reiniciarPuzzle();
+  inicializarNeblina();
+}
+</script>
+
+</body>
+</html>
