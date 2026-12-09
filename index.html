@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Para mi niña Daniela ♡ [PRUEBA]</title>
+<title>Para mi niña Daniela ♡</title>
 
 <style>
 :root {
@@ -44,6 +44,7 @@ button {font-family:inherit;}
 .d4 {bottom:5%;right:7%}
 
 /* PORTADA DE ENTRADA */
+
 #pantallaEntrada {
   position:fixed;
   inset:0;
@@ -128,6 +129,7 @@ button {font-family:inherit;}
 }
 
 /* CONTENEDOR */
+
 .contenedor {
   position:relative;
   z-index:1;
@@ -159,6 +161,8 @@ h1 {
   line-height:1.7;
 }
 
+/* PRECIOSA */
+
 .dedicatoria-superior {
   margin:23px 0;
   padding:17px;
@@ -180,6 +184,8 @@ h1 {
   margin-top:5px;
 }
 
+/* PERSONAJE */
+
 .personaje {
   font-size:65px;
   margin:20px auto;
@@ -192,6 +198,7 @@ h1 {
 }
 
 /* CALENDARIO */
+
 .calendario {
   display:grid;
   grid-template-columns:repeat(3,1fr);
@@ -217,17 +224,47 @@ h1 {
   overflow:hidden;
 }
 
-.puerta:nth-child(4n+1) {background:linear-gradient(145deg,#ff9fc9,#ec659f);}
-.puerta:nth-child(4n+2) {background:linear-gradient(145deg,#e6c6ff,#bb8de8);}
-.puerta:nth-child(4n+3) {background:linear-gradient(145deg,#ffc6d7,#f48aaf);}
-.puerta:nth-child(4n) {background:linear-gradient(145deg,#f9c5a8,#e99bb0);}
+.puerta:nth-child(4n+1) {
+  background:linear-gradient(145deg,#ff9fc9,#ec659f);
+}
 
-.puerta:active:not(:disabled) {transform:scale(.95);}
-.puerta:disabled {opacity:1;cursor:default;}
+.puerta:nth-child(4n+2) {
+  background:linear-gradient(145deg,#e6c6ff,#bb8de8);
+}
 
-.icono {font-size:28px;}
-.numero {font-size:31px;font-weight:bold;text-shadow:0 2px 4px #9d477766;}
-.estado {font-size:10px;letter-spacing:1px;font-weight:bold;}
+.puerta:nth-child(4n+3) {
+  background:linear-gradient(145deg,#ffc6d7,#f48aaf);
+}
+
+.puerta:nth-child(4n) {
+  background:linear-gradient(145deg,#f9c5a8,#e99bb0);
+}
+
+.puerta:active:not(:disabled) {
+  transform:scale(.95);
+}
+
+.puerta:disabled {
+  opacity:1;
+  cursor:default;
+}
+
+.icono {
+  font-size:28px;
+}
+
+.numero {
+  font-size:31px;
+  font-weight:bold;
+  text-shadow:0 2px 4px #9d477766;
+}
+
+.estado {
+  font-size:10px;
+  letter-spacing:1px;
+  font-weight:bold;
+}
+
 .contador {
   font-size:10px;
   font-weight:bold;
@@ -247,6 +284,7 @@ h1 {
 }
 
 /* MODAL */
+
 .modal {
   position:fixed;
   inset:0;
@@ -258,7 +296,9 @@ h1 {
   z-index:200;
 }
 
-.modal.activo {display:flex;}
+.modal.activo {
+  display:flex;
+}
 
 .contenido-modal {
   position:relative;
@@ -353,14 +393,8 @@ h1 {
   cursor:pointer;
 }
 
-.boton-secundario {
-  background:#c996eb;
-  margin-left:8px;
-}
+/* ROMPECABEZAS 4x4 */
 
-/* =========================================
-   ROMPECABEZAS UN POCO DIFÍCIL (4x4)
-========================================= */
 .puzzle-box {
   margin-top:16px;
   background:#fff;
@@ -391,12 +425,14 @@ h1 {
   color:#b8497e;
   font-size:12px;
   font-weight:bold;
-  padding:7px 12px;
+  padding:7px 14px;
   border-radius:20px;
   cursor:pointer;
 }
 
-.btn-mini:hover {background:#ffd0e6;}
+.btn-mini:hover {
+  background:#ffd0e6;
+}
 
 .puzzle-grid {
   width:100%;
@@ -452,9 +488,8 @@ h1 {
   display:block;
 }
 
-/* =========================================
-   TABLILLA CON NEBLINA PARA LIMPIAR
-========================================= */
+/* TABLILLA CON NEBLINA */
+
 .vale-neblina-wrap {
   margin-top:20px;
   position:relative;
@@ -507,7 +542,9 @@ h1 {
   z-index:4;
 }
 
-.capa-neblina:active {cursor:grabbing;}
+.capa-neblina:active {
+  cursor:grabbing;
+}
 
 .capa-neblina.limpiada {
   opacity:0;
@@ -531,7 +568,9 @@ h1 {
   transition:opacity .4s ease;
 }
 
-.hint-neblina.oculto {opacity:0;}
+.hint-neblina.oculto {
+  opacity:0;
+}
 
 @media(max-width:380px) {
   .calendario {gap:8px}
@@ -544,13 +583,15 @@ h1 {
 
 <body>
 
+<!-- DECORACIONES -->
 <div class="decoracion d1">🎀</div>
 <div class="decoracion d2">💗</div>
 <div class="decoracion d3">⭐</div>
 <div class="decoracion d4">🌸</div>
 
-<!-- PORTADA -->
+<!-- PUERTA DE ENTRADA -->
 <div id="pantallaEntrada">
+
   <div class="entrada-texto">
     <span>🎀 UNA SORPRESA PARA TI 🎀</span>
     <h1>Bienvenida, mi niña Daniela</h1>
@@ -567,10 +608,12 @@ h1 {
   </button>
 
   <p class="texto-puerta">🚪 Toca para abrir 🚪</p>
+
 </div>
 
 <!-- CALENDARIO -->
 <main class="contenedor" id="calendarioPrincipal">
+
   <div class="etiqueta">🎄 17 DÍAS DE AMOR 🎄</div>
 
   <h1>
@@ -599,14 +642,18 @@ h1 {
     <br>
     Con muchísimo cariño. 🎀
   </div>
+
 </main>
 
-<!-- MODAL -->
+<!-- VENTANA DE PUERTA DIARIA -->
 <div class="modal" id="modal">
+
   <div class="contenido-modal">
+
     <button class="cerrar" onclick="cerrarModal()">×</button>
 
     <div id="puertaDiaContenedor" class="puerta-dia-contenedor">
+
       <h2>🎀 Una sorpresa para ti 🎀</h2>
 
       <button id="puertaDia" class="puerta-grande">
@@ -616,14 +663,17 @@ h1 {
       </button>
 
       <p id="avisoPuerta">Toca para descubrirla 💕</p>
+
     </div>
 
     <div id="detalleSorpresa" style="display:none">
+
       <div class="modal-icono" id="modalIcono">🎀</div>
-      <h2 id="modalTitulo">Día</h2>
+
+      <h2 id="modalTitulo">Día 1</h2>
+
       <p class="mensaje" id="modalMensaje"></p>
 
-      <!-- CONTENEDOR EXTRA PARA PUERTA 9 -->
       <div id="extraPuerta9" style="display:none">
         <div class="puzzle-box">
           <div class="puzzle-info">
@@ -631,10 +681,6 @@ h1 {
           </div>
 
           <div class="puzzle-controles">
-            <label class="btn-mini">
-              📷 Subir foto
-              <input type="file" id="inputFotoPuzzle" accept="image/*" style="display:none">
-            </label>
             <button type="button" class="btn-mini" onclick="reiniciarPuzzle()">🔀 Mezclar de nuevo</button>
           </div>
 
@@ -651,8 +697,8 @@ h1 {
             <span class="vale-badge">✨ VALE ESPECIAL ✨</span>
             <div class="vale-titulo">🎟️ Vale Sin Fecha Límite</div>
             <p class="vale-texto">
-              Sabes algo que me gusta? Verte feliz cuando estas feliz se te resplandecen esos cachetitos bien bonitos te vez muy preciosa voy hacer lo q este a mi alcanze siempre para verte igual de feliz.<br><br>
-              Parte de eso Aqui tienes un vale sin fecha limite para hacerte todas las tareas por el resto de la universidad siempre y xuando este en mi poder de hacerlo quuero que depas q te amo mucho. 💗
+              ¿Sabes algo que me gusta? Verte feliz. Cuando estás feliz se te resplandecen esos cachetitos bien bonitos; te ves muy preciosa. Voy a hacer lo que esté a mi alcance siempre para verte igual de feliz.<br><br>
+              Parte de eso: aquí tienes un vale sin fecha límite para hacerte todas las tareas por el resto de la universidad, siempre y cuando esté en mi poder hacerlo. Quiero que sepas que te amo mucho. 💗
             </p>
           </div>
           <canvas id="canvasNeblina" class="capa-neblina"></canvas>
@@ -661,21 +707,254 @@ h1 {
       </div>
 
       <div style="text-align:center">
-        <button class="boton" onclick="cerrarModal()">Cerrar 💗</button>
-        <button class="boton boton-secundario" id="btnResetPrueba9" style="display:none" onclick="resetearTodoPuerta9()">Repetir prueba 🔄</button>
+        <button class="boton" onclick="cerrarModal()">
+          Cerrar 💗
+        </button>
       </div>
+
     </div>
+
   </div>
 </div>
 
 <script>
-/* =========================================
+
+/* =================================
    1. CONFIGURACIÓN
-========================================= */
+================================= */
+
 const ZONA_HORARIA_NOVIA = "America/Tegucigalpa";
 
-// Puedes poner aquí la URL directa de su foto o subirla desde el botón "Subir foto"
-let URL_FOTO_PUZZLE = crearImagenRespaldoSVG();
+const URL_FOTO_PUZZLE = (() => {
+  const c = document.createElement("canvas");
+  c.width = 520;
+  c.height = 520;
+  const x = c.getContext("2d");
+
+  x.fillStyle = "#ffffff";
+  x.fillRect(0, 0, 520, 520);
+
+  const corazon = (cx, cy, s, rot = 0) => {
+    x.save();
+    x.translate(cx, cy);
+    x.rotate(rot);
+    x.scale(s, s);
+    x.beginPath();
+    x.moveTo(0, 12);
+    x.bezierCurveTo(-22, -6, -22, -26, 0, -12);
+    x.bezierCurveTo(22, -26, 22, -6, 0, 12);
+    x.fillStyle = "#ff85ba";
+    x.fill();
+    x.lineWidth = 4;
+    x.strokeStyle = "#1b1418";
+    x.stroke();
+    x.restore();
+  };
+
+  corazon(152, 132, 1.35, -0.18);
+  corazon(452, 232, 0.92, 0.25);
+
+  x.strokeStyle = "#1b1418";
+  x.lineWidth = 4.5;
+  x.lineCap = "round";
+  x.beginPath();
+  x.moveTo(96, 152); x.lineTo(116, 174);
+  x.moveTo(82, 168); x.lineTo(100, 186);
+  x.moveTo(476, 184); x.lineTo(486, 202);
+  x.moveTo(490, 176); x.lineTo(500, 192);
+  x.stroke();
+
+  x.fillStyle = "#1c1a1e";
+  x.strokeStyle = "#1b1418";
+  x.lineWidth = 5;
+  x.beginPath();
+  x.moveTo(220, 212);
+  x.quadraticCurveTo(232, 108, 355, 112);
+  x.quadraticCurveTo(455, 118, 452, 212);
+  x.closePath();
+  x.fill();
+  x.stroke();
+
+  x.fillStyle = "#242127";
+  x.beginPath();
+  x.roundRect(212, 186, 246, 36, 16);
+  x.fill();
+  x.stroke();
+
+  x.fillStyle = "#d99b76";
+  x.beginPath();
+  x.arc(348, 266, 78, 0, Math.PI * 2);
+  x.fill();
+  x.stroke();
+
+  x.beginPath();
+  x.arc(424, 266, 16, -Math.PI/2, Math.PI/2);
+  x.fillStyle = "#d99b76";
+  x.fill();
+  x.stroke();
+
+  x.fillStyle = "#1b1418";
+  x.beginPath();
+  x.ellipse(316, 262, 11, 14, 0, 0, Math.PI * 2);
+  x.ellipse(382, 262, 11, 14, 0, 0, Math.PI * 2);
+  x.fill();
+  x.fillStyle = "#ffffff";
+  x.beginPath();
+  x.arc(312, 256, 4.5, 0, Math.PI * 2);
+  x.arc(378, 256, 4.5, 0, Math.PI * 2);
+  x.fill();
+
+  x.strokeStyle = "#1b1418";
+  x.lineWidth = 4;
+  x.beginPath();
+  x.arc(348, 286, 12, 0.2, Math.PI - 0.2);
+  x.stroke();
+
+  x.strokeStyle = "#e66b6b";
+  x.lineWidth = 2.5;
+  x.beginPath();
+  x.moveTo(295, 278); x.lineTo(303, 286);
+  x.moveTo(304, 278); x.lineTo(312, 286);
+  x.moveTo(392, 278); x.lineTo(400, 286);
+  x.moveTo(401, 278); x.lineTo(409, 286);
+  x.stroke();
+
+  x.fillStyle = "#d99b76";
+  x.strokeStyle = "#1b1418";
+  x.lineWidth = 5;
+  x.beginPath();
+  x.moveTo(260, 470);
+  x.quadraticCurveTo(285, 345, 380, 338);
+  x.quadraticCurveTo(465, 342, 475, 470);
+  x.closePath();
+  x.fill();
+  x.stroke();
+
+  x.fillStyle = "#8c583a";
+  x.beginPath();
+  x.moveTo(115, 215);
+  x.quadraticCurveTo(185, 130, 290, 205);
+  x.quadraticCurveTo(340, 315, 295, 465);
+  x.lineTo(75, 465);
+  x.quadraticCurveTo(58, 330, 115, 215);
+  x.closePath();
+  x.fill();
+  x.stroke();
+
+  x.fillStyle = "#f7cbb2";
+  x.beginPath();
+  x.ellipse(212, 292, 86, 78, 0.06, 0, Math.PI * 2);
+  x.fill();
+  x.stroke();
+
+  x.fillStyle = "#9b6241";
+  x.beginPath();
+  x.moveTo(126, 272);
+  x.quadraticCurveTo(165, 185, 212, 225);
+  x.quadraticCurveTo(255, 185, 296, 274);
+  x.quadraticCurveTo(265, 232, 212, 242);
+  x.quadraticCurveTo(155, 232, 126, 272);
+  x.closePath();
+  x.fill();
+  x.stroke();
+
+  x.fillStyle = "#1b1418";
+  x.beginPath();
+  x.ellipse(176, 294, 12, 15, 0, 0, Math.PI * 2);
+  x.ellipse(246, 294, 12, 15, 0, 0, Math.PI * 2);
+  x.fill();
+
+  x.lineWidth = 4;
+  x.beginPath();
+  x.moveTo(164, 286); x.lineTo(152, 278);
+  x.moveTo(258, 286); x.lineTo(270, 278);
+  x.stroke();
+
+  x.fillStyle = "#ffffff";
+  x.beginPath();
+  x.arc(172, 288, 5, 0, Math.PI * 2);
+  x.arc(242, 288, 5, 0, Math.PI * 2);
+  x.fill();
+
+  x.strokeStyle = "#1b1418";
+  x.beginPath();
+  x.arc(211, 316, 11, 0.2, Math.PI - 0.2);
+  x.stroke();
+
+  x.strokeStyle = "#ff85a8";
+  x.lineWidth = 2.5;
+  x.beginPath();
+  x.moveTo(154, 310); x.lineTo(162, 318);
+  x.moveTo(163, 310); x.lineTo(171, 318);
+  x.moveTo(254, 310); x.lineTo(262, 318);
+  x.moveTo(263, 310); x.lineTo(271, 318);
+  x.stroke();
+
+  x.strokeStyle = "#1b1418";
+  x.lineWidth = 3;
+  x.beginPath();
+  x.moveTo(132, 326); x.lineTo(132, 354);
+  x.stroke();
+  x.fillStyle = "#ffffff";
+  x.beginPath();
+  x.ellipse(132, 362, 6, 10, 0, 0, Math.PI * 2);
+  x.fill();
+  x.stroke();
+
+  x.fillStyle = "#221e24";
+  x.strokeStyle = "#1b1418";
+  x.lineWidth = 5;
+  x.beginPath();
+  x.moveTo(135, 470);
+  x.quadraticCurveTo(150, 385, 212, 372);
+  x.quadraticCurveTo(275, 385, 318, 470);
+  x.closePath();
+  x.fill();
+  x.stroke();
+
+  x.fillStyle = "#ffffff";
+  x.strokeStyle = "#ff99c2";
+  x.lineWidth = 4;
+  x.beginPath();
+  x.moveTo(175, 378);
+  x.lineTo(212, 442);
+  x.lineTo(252, 378);
+  x.closePath();
+  x.fill();
+  x.stroke();
+
+  x.fillStyle = "#ffffff";
+  const puntos = [[155,415],[172,445],[255,415],[278,442],[235,455]];
+  for (const [px, py] of puntos) {
+    x.beginPath();
+    x.arc(px, py, 4.5, 0, Math.PI * 2);
+    x.fill();
+  }
+
+  x.fillStyle = "#d99b76";
+  x.strokeStyle = "#1b1418";
+  x.lineWidth = 5;
+  x.beginPath();
+  x.moveTo(372, 336);
+  x.quadraticCurveTo(320, 355, 250, 362);
+  x.quadraticCurveTo(105, 370, 52, 412);
+  x.lineTo(52, 456);
+  x.quadraticCurveTo(125, 420, 265, 412);
+  x.quadraticCurveTo(345, 405, 382, 375);
+  x.closePath();
+  x.fill();
+  x.stroke();
+
+  x.fillStyle = "#d99b76";
+  for (let i = 0; i < 4; i++) {
+    x.beginPath();
+    x.roundRect(45 + i * 26, 408, 22, 48, 11);
+    x.fill();
+    x.stroke();
+  }
+
+  return c.toDataURL("image/jpeg", 0.92);
+})();
 
 const decoraciones = [
   "🎀","💗","🎁","🌸","🐱",
@@ -684,17 +963,23 @@ const decoraciones = [
   "💗","🎄"
 ];
 
-/* =========================================
-   2. MODO PRUEBA: PUERTA 9 ABIERTA HOY
-========================================= */
+/* =================================
+   2. DÍAS PREPARADOS
+================================= */
+
 const diasPreparados = new Set([8, 9]);
 
+/* =================================
+   3. CONTENIDO DE LAS SORPRESAS
+================================= */
+
 const sorpresas = {
+
   8: {
-    dia: 8,
-    icono: "💌",
-    titulo: "Día 1 - Mi niña Daniela ♡",
-    mensaje: `Hoy empieza la misión: hacer que diciembre sea igual de bonito que tú. Espera… que esto apenas arranca. 💗
+    dia:8,
+    icono:"💌",
+    titulo:"Día 1 - Mi niña Daniela ♡",
+    mensaje:`Hoy empieza la misión: hacer que diciembre sea igual de bonito que tú. Espera… que esto apenas arranca. 💗
 
 Quiero decirte lo mucho que te amo y lo mucho que deseo tenerte a mi lado.
 
@@ -708,51 +993,70 @@ Te amo mucho, mi amor. Cada día te pones más linda. ❤️
 
 ATT: Ángel ♡`
   },
-  9: {
-    dia: 9,
-    icono: "🧩",
-    titulo: "Puerta 9 - Querida doctora ♡",
-    mensaje: `Querida doctora
 
-Aqui un recuerdito de nosotros armalo y ve lo preciosos q nos vemos
-Te amo mucho`
+  9: {
+    dia:9,
+    icono:"🧩",
+    titulo:"Puerta 9 - Querida doctora ♡",
+    mensaje:`Querida doctora:
+
+Aquí un recuerdito de nosotros; ármalo y ve lo preciosos que nos vemos.
+Te amo mucho.`
   }
+
 };
 
+/* =================================
+   4. RELOJ DE HONDURAS
+================================= */
+
 function obtenerFechaHonduras() {
+
   const partes = new Intl.DateTimeFormat("en-GB", {
-    timeZone: ZONA_HORARIA_NOVIA,
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-    hour: "2-digit",
-    minute: "2-digit",
-    second: "2-digit",
-    hourCycle: "h23"
+    timeZone:ZONA_HORARIA_NOVIA,
+    year:"numeric",
+    month:"2-digit",
+    day:"2-digit",
+    hour:"2-digit",
+    minute:"2-digit",
+    second:"2-digit",
+    hourCycle:"h23"
   }).formatToParts(new Date());
 
-  const valor = tipo => Number(partes.find(p => p.type === tipo).value);
+  const valor = tipo =>
+    Number(partes.find(p => p.type === tipo).value);
 
   return {
-    anio: valor("year"),
-    mes: valor("month"),
-    dia: valor("day"),
-    hora: valor("hour"),
-    minuto: valor("minute"),
-    segundo: valor("second")
+    anio:valor("year"),
+    mes:valor("month"),
+    dia:valor("day"),
+    hora:valor("hour"),
+    minuto:valor("minute"),
+    segundo:valor("second")
   };
 }
 
+/* =================================
+   5. MEDIANOCHE DE CADA DÍA
+================================= */
+
 function fechaApertura(dia) {
-  return Date.UTC(2026, 11, dia, 6, 0, 0);
+
+  // Honduras: UTC-6
+  return Date.UTC(2026,11,dia,6,0,0);
+
 }
 
-// En modo prueba, el día 9 se habilita desde el día 8
+/* =================================
+   6. MODO VISTA PREVIA DÍA 9
+================================= */
+
 function puedeAbrir(dia) {
+
+  if (dia === 9) return true;
+
   const fecha = obtenerFechaHonduras();
-  if (dia === 9 && fecha.anio === 2026 && fecha.mes === 12 && fecha.dia >= 8) {
-    return true;
-  }
+
   return (
     fecha.anio === 2026 &&
     fecha.mes === 12 &&
@@ -760,32 +1064,48 @@ function puedeAbrir(dia) {
     diasPreparados.has(dia) &&
     Boolean(sorpresas[dia])
   );
+
 }
+
+/* =================================
+   7. CONTADOR
+================================= */
 
 function tiempoRestante(dia) {
+
   const diferencia = fechaApertura(dia) - Date.now();
+
   if (diferencia <= 0) return null;
 
-  const segundos = Math.floor(diferencia / 1000);
-  const dias = Math.floor(segundos / 86400);
-  const horas = Math.floor((segundos % 86400) / 3600);
-  const minutos = Math.floor((segundos % 3600) / 60);
-  const seg = segundos % 60;
+  const segundos = Math.floor(diferencia/1000);
 
-  return `${dias}d ${String(horas).padStart(2, "0")}:` +
-         `${String(minutos).padStart(2, "0")}:` +
-         `${String(seg).padStart(2, "0")}`;
+  const dias = Math.floor(segundos/86400);
+  const horas = Math.floor((segundos%86400)/3600);
+  const minutos = Math.floor((segundos%3600)/60);
+  const seg = segundos%60;
+
+  return `${dias}d ${String(horas).padStart(2,"0")}:` +
+         `${String(minutos).padStart(2,"0")}:` +
+         `${String(seg).padStart(2,"0")}`;
+
 }
+
+/* =================================
+   8. CREAR LAS 17 PUERTAS
+================================= */
 
 const calendario = document.getElementById("calendario");
 
-for (let dia = 8; dia <= 24; dia++) {
-  const indice = dia - 8;
-  const puerta = document.createElement("button");
-  puerta.className = "puerta";
-  puerta.id = `puerta-${dia}`;
+for(let dia=8;dia<=24;dia++) {
 
-  puerta.innerHTML = `
+  const indice=dia-8;
+
+  const puerta=document.createElement("button");
+
+  puerta.className="puerta";
+  puerta.id=`puerta-${dia}`;
+
+  puerta.innerHTML=`
     <span class="icono">${decoraciones[indice]}</span>
     <span class="numero">${dia}</span>
     <span class="estado" id="estado-${dia}">SORPRESA</span>
@@ -793,128 +1113,167 @@ for (let dia = 8; dia <= 24; dia++) {
   `;
 
   calendario.appendChild(puerta);
+
 }
 
-function actualizarContadores() {
-  for (let dia = 8; dia <= 24; dia++) {
-    const puerta = document.getElementById(`puerta-${dia}`);
-    const contador = document.getElementById(`contador-${dia}`);
-    const estado = document.getElementById(`estado-${dia}`);
-    const disponible = puedeAbrir(dia);
+/* =================================
+   9. ACTUALIZAR PUERTAS Y CONTADORES
+================================= */
 
-    if (disponible) {
-      contador.textContent = dia === 9 ? "🧪 Prueba lista" : "🎀 Disponible";
-      estado.textContent = "ABRIR 💗";
-      puerta.disabled = false;
-      puerta.onclick = () => abrirSorpresa(sorpresas[dia]);
+function actualizarContadores() {
+
+  for(let dia=8;dia<=24;dia++) {
+
+    const puerta=document.getElementById(`puerta-${dia}`);
+    const contador=document.getElementById(`contador-${dia}`);
+    const estado=document.getElementById(`estado-${dia}`);
+
+    const disponible=puedeAbrir(dia);
+
+    if(disponible) {
+
+      contador.textContent="🎀 Disponible";
+      estado.textContent="ABRIR 💗";
+
+      puerta.disabled=false;
+
+      puerta.onclick=()=>{
+        abrirSorpresa(sorpresas[dia]);
+      };
+
     } else {
-      const restante = tiempoRestante(dia);
-      puerta.disabled = true;
-      puerta.onclick = null;
-      estado.textContent = "SORPRESA";
-      contador.textContent = restante ? restante : "🎀 Sorpresa";
+
+      const restante=tiempoRestante(dia);
+
+      puerta.disabled=true;
+      puerta.onclick=null;
+
+      estado.textContent="SORPRESA";
+
+      contador.textContent=restante
+        ? restante
+        : "🎀 Sorpresa";
+
     }
+
   }
+
 }
 
 actualizarContadores();
-setInterval(actualizarContadores, 1000);
+setInterval(actualizarContadores,1000);
+
+/* =================================
+   10. ABRIR SORPRESA
+================================= */
 
 function abrirSorpresa(sorpresa) {
-  if (!puedeAbrir(sorpresa.dia)) return;
 
-  const modal = document.getElementById("modal");
-  const puerta = document.getElementById("puertaDia");
-  const contenedor = document.getElementById("puertaDiaContenedor");
-  const detalle = document.getElementById("detalleSorpresa");
-  const aviso = document.getElementById("avisoPuerta");
+  if(!puedeAbrir(sorpresa.dia)) return;
+
+  const modal=document.getElementById("modal");
+  const puerta=document.getElementById("puertaDia");
+
+  const contenedor=document.getElementById("puertaDiaContenedor");
+  const detalle=document.getElementById("detalleSorpresa");
+
+  const aviso=document.getElementById("avisoPuerta");
 
   modal.classList.add("activo");
+
   puerta.classList.remove("abierta");
-  contenedor.style.display = "block";
-  detalle.style.display = "none";
-  puerta.onclick = null;
-  puerta.disabled = false;
-  aviso.textContent = "Toca para descubrir tu sorpresa 💗";
 
-  puerta.onclick = () => {
-    if (!puedeAbrir(sorpresa.dia)) return;
-    puerta.onclick = null;
+  contenedor.style.display="block";
+  detalle.style.display="none";
+
+  puerta.onclick=null;
+  puerta.disabled=false;
+
+  aviso.textContent="Toca para descubrir tu sorpresa 💗";
+
+  puerta.onclick=()=>{
+
+    if(!puedeAbrir(sorpresa.dia)) return;
+
+    puerta.onclick=null;
     puerta.classList.add("abierta");
-    aviso.textContent = "¡Una sorpresa solo para ti! 💕";
 
-    setTimeout(() => {
-      contenedor.style.display = "none";
-      detalle.style.display = "block";
+    aviso.textContent="¡Una sorpresa solo para ti! 💕";
 
-      document.getElementById("modalIcono").textContent = sorpresa.icono;
-      document.getElementById("modalTitulo").textContent = sorpresa.titulo;
-      document.getElementById("modalMensaje").textContent = sorpresa.mensaje;
+    setTimeout(()=>{
+
+      contenedor.style.display="none";
+      detalle.style.display="block";
+
+      document.getElementById("modalIcono").textContent=
+        sorpresa.icono;
+
+      document.getElementById("modalTitulo").textContent=
+        sorpresa.titulo;
+
+      document.getElementById("modalMensaje").textContent=
+        sorpresa.mensaje;
 
       const extra9 = document.getElementById("extraPuerta9");
-      const btnReset = document.getElementById("btnResetPrueba9");
 
-      if (sorpresa.dia === 9) {
+      if(sorpresa.dia === 9) {
         extra9.style.display = "block";
-        btnReset.style.display = "inline-block";
         reiniciarPuzzle();
         requestAnimationFrame(() => inicializarNeblina());
       } else {
         extra9.style.display = "none";
-        btnReset.style.display = "none";
       }
-    }, 1100);
+
+    },1100);
+
   };
+
 }
+
+/* =================================
+   11. CERRAR MODAL
+================================= */
 
 function cerrarModal() {
+
   document.getElementById("modal").classList.remove("activo");
+
 }
 
-document.getElementById("puertaEntrada").onclick = function() {
+/* =================================
+   12. PUERTA DE ENTRADA
+================================= */
+
+document.getElementById("puertaEntrada").onclick=function() {
+
   this.classList.add("abierta");
-  setTimeout(() => {
-    document.getElementById("pantallaEntrada").style.display = "none";
-  }, 1100);
+
+  setTimeout(()=>{
+
+    document.getElementById("pantallaEntrada").style.display="none";
+
+  },1100);
+
 };
 
-document.getElementById("modal").addEventListener("click", e => {
-  if (e.target.id === "modal") cerrarModal();
+/* CERRAR SI TOCA FUERA DEL MODAL */
+
+document.getElementById("modal").addEventListener("click",e=>{
+
+  if(e.target.id==="modal") {
+    cerrarModal();
+  }
+
 });
 
-/* =========================================
-   LÓGICA DEL ROMPECABEZAS 4x4 (16 PIEZAS)
-========================================= */
+/* =================================
+   13. ROMPECABEZAS 4x4
+================================= */
+
 const TOTAL_PIEZAS = 16;
 let ordenActual = [];
 let piezaSeleccionada = null;
 let movimientosPuzzle = 0;
-
-function crearImagenRespaldoSVG() {
-  const svg = `
-  <svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
-    <defs>
-      <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#ffd6e8"/>
-        <stop offset="50%" stop-color="#fff0f7"/>
-        <stop offset="100%" stop-color="#e5ccff"/>
-      </linearGradient>
-    </defs>
-    <rect width="600" height="600" fill="url(#bg)"/>
-    <circle cx="110" cy="110" r="55" fill="#ffb3d4" opacity="0.5"/>
-    <circle cx="495" cy="120" r="65" fill="#d9b8ff" opacity="0.5"/>
-    <circle cx="510" cy="490" r="70" fill="#ffc2dc" opacity="0.5"/>
-    <text x="300" y="135" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-size="34" font-weight="bold" fill="#d84b8c">Nuestra Foto ♡</text>
-    <text x="300" y="175" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-size="20" fill="#a5537c">Sube su foto con el botón de arriba</text>
-    <!-- Siluetas tiernas -->
-    <circle cx="235" cy="310" r="68" fill="#ff9bc7"/>
-    <circle cx="365" cy="320" r="64" fill="#c79cf5"/>
-    <path d="M150 475 Q235 390 315 475 Z" fill="#ff84ba"/>
-    <path d="M285 475 Q365 395 450 475 Z" fill="#b786eb"/>
-    <text x="300" y="535" text-anchor="middle" font-family="Trebuchet MS, sans-serif" font-size="26" font-weight="bold" fill="#c93e7f">Ángel &amp; Daniela ✨</text>
-  </svg>`;
-  return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
-}
 
 function mezclarArray(arr) {
   const copia = [...arr];
@@ -1002,20 +1361,10 @@ function actualizarEstadoPuzzle() {
   }
 }
 
-document.getElementById("inputFotoPuzzle").addEventListener("change", function(e) {
-  const archivo = e.target.files[0];
-  if (!archivo) return;
-  const lector = new FileReader();
-  lector.onload = function(ev) {
-    URL_FOTO_PUZZLE = ev.target.result;
-    reiniciarPuzzle();
-  };
-  lector.readAsDataURL(archivo);
-});
+/* =================================
+   14. TABLILLA CON NEBLINA
+================================= */
 
-/* =========================================
-   NEBLINA INTERACTIVA EN EL VALE
-========================================= */
 function inicializarNeblina() {
   const wrap = document.getElementById("valeNeblinaWrap");
   const canvas = document.getElementById("canvasNeblina");
@@ -1034,7 +1383,6 @@ function inicializarNeblina() {
   const ctx = canvas.getContext("2d");
   ctx.globalCompositeOperation = "source-over";
 
-  // Capa de neblina suave y densa
   const grad = ctx.createLinearGradient(0, 0, ancho, alto);
   grad.addColorStop(0, "rgba(244, 236, 255, 0.96)");
   grad.addColorStop(0.5, "rgba(255, 240, 248, 0.97)");
@@ -1042,7 +1390,6 @@ function inicializarNeblina() {
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, ancho, alto);
 
-  // Nubes de neblina extra
   for (let i = 0; i < 28; i++) {
     const cx = Math.random() * ancho;
     const cy = Math.random() * alto;
@@ -1094,7 +1441,6 @@ function inicializarNeblina() {
     let transparentes = 0;
     let total = 0;
 
-    // Muestreo rápido cada 16 píxeles
     for (let i = 3; i < imgData.length; i += 64) {
       total++;
       if (imgData[i] < 90) transparentes++;
@@ -1133,10 +1479,6 @@ function inicializarNeblina() {
   }, { passive: false });
 }
 
-function resetearTodoPuerta9() {
-  reiniciarPuzzle();
-  inicializarNeblina();
-}
 </script>
 
 </body>
