@@ -424,6 +424,25 @@ h1 {
   border:0;
 }
 
+.video-local-box {
+  margin-top:16px;
+  background:#fff;
+  border:2px solid #ffd6e8;
+  border-radius:20px;
+  padding:12px;
+  text-align:center;
+  box-shadow:0 6px 18px #e8a5c533;
+}
+
+.video-local-box video {
+  width:100%;
+  max-height:380px;
+  border-radius:14px;
+  border:2px solid #ffb6d5;
+  background:#000;
+  display:block;
+}
+
 .btn-youtube {
   display:inline-block;
   margin-top:12px;
@@ -568,6 +587,129 @@ h1 {
   font-size:14.5px;
   line-height:1.75;
   color:#8c426a;
+}
+
+.ticket-especial-card {
+  margin-top:16px;
+  position:relative;
+  background:linear-gradient(145deg,#fff0f7,#f8eaff);
+  border:2.5px dashed #e75c9c;
+  border-radius:22px;
+  padding:18px 15px;
+  text-align:center;
+  box-shadow:0 10px 24px #e58cb638;
+}
+
+.ticket-especial-card::before,
+.ticket-especial-card::after {
+  content:"";
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  width:20px;
+  height:20px;
+  background:#fff7fb;
+  border:2.5px dashed #e75c9c;
+  border-radius:50%;
+}
+
+.ticket-especial-card::before {
+  left:-12px;
+}
+
+.ticket-especial-card::after {
+  right:-12px;
+}
+
+.ticket-ribbon {
+  display:inline-block;
+  background:linear-gradient(90deg,#f477ad,#c68df2);
+  color:#fff;
+  font-size:11px;
+  font-weight:bold;
+  letter-spacing:1.4px;
+  padding:5px 14px;
+  border-radius:20px;
+  margin-bottom:10px;
+}
+
+.ticket-subtitulo {
+  font-size:17px;
+  font-weight:bold;
+  color:#df4a8f;
+  margin-bottom:8px;
+}
+
+.ticket-descripcion {
+  font-size:14px;
+  line-height:1.7;
+  color:#8c426a;
+  margin-bottom:14px;
+}
+
+.ticket-lugar-box {
+  background:#ffffffcc;
+  border:1.5px solid #ffd1e6;
+  border-radius:16px;
+  padding:12px;
+  margin-bottom:14px;
+  text-align:left;
+}
+
+.ticket-lugar-box label {
+  display:block;
+  font-size:12px;
+  font-weight:bold;
+  color:#b8497e;
+  margin-bottom:6px;
+}
+
+.ticket-lugar-input {
+  width:100%;
+  padding:9px 12px;
+  border:1.5px solid #f5b6d3;
+  border-radius:12px;
+  font-family:inherit;
+  font-size:13.5px;
+  color:#8f3d68;
+  background:#fff;
+  outline:none;
+}
+
+.ticket-lugar-input:focus {
+  border-color:#e75c9c;
+  box-shadow:0 0 0 3px #ffb6d555;
+}
+
+.btn-canjear {
+  border:none;
+  background:linear-gradient(90deg,#e75c9c,#f477ad);
+  color:#fff;
+  font-size:13.5px;
+  font-weight:bold;
+  padding:10px 20px;
+  border-radius:25px;
+  cursor:pointer;
+  box-shadow:0 6px 15px #e75c9c44;
+  transition:transform .2s ease, opacity .2s ease;
+}
+
+.btn-canjear:hover:not(:disabled) {
+  transform:translateY(-1px);
+}
+
+.btn-canjear:disabled {
+  background:#c99cb3;
+  box-shadow:none;
+  cursor:default;
+}
+
+.ticket-estado-msg {
+  margin-top:10px;
+  font-size:13px;
+  font-weight:bold;
+  color:#cf3f82;
+  min-height:18px;
 }
 
 .capa-neblina {
@@ -764,6 +906,46 @@ h1 {
         </div>
       </div>
 
+      <div id="extraPuerta16" style="display:none">
+        <div class="ticket-especial-card">
+          <span class="ticket-ribbon">🎟️ PASE ESPECIAL · DÍA 16 🎟️</span>
+          <div class="ticket-subtitulo">Hoy tú mandas, mi amor ♡</div>
+          <p class="ticket-descripcion">
+            Tienes el poder de elegir cualquier lugar para que yo cumpla un reto especial pensado solo para ti. Pide lo que quieras y ahí estaré para cumplirlo con todo mi cariño. 💗✨
+          </p>
+
+          <div class="ticket-lugar-box">
+            <label for="inputLugar16">📍 ¿Qué lugar eliges y cuál será mi reto?</label>
+            <input
+              type="text"
+              id="inputLugar16"
+              class="ticket-lugar-input"
+              placeholder="Ej. Un café / parque / reto sorpresa..."
+              maxlength="140"
+            >
+          </div>
+
+          <button type="button" class="btn-canjear" id="btnCanjear16" onclick="canjearTicket16()">
+            💖 Activar Ticket Especial
+          </button>
+
+          <div class="ticket-estado-msg" id="estadoTicket16"></div>
+        </div>
+      </div>
+
+      <div id="extraPuerta17" style="display:none">
+        <div class="video-local-box">
+          <video
+            id="videoSorpresa17"
+            controls
+            playsinline
+            preload="metadata">
+            <source src="lv_0_20261210151621.mp4" type="video/mp4">
+            Tu navegador no soporta la reproducción de video.
+          </video>
+        </div>
+      </div>
+
       <div style="text-align:center">
         <button class="boton" onclick="cerrarModal()">
           Cerrar 💗
@@ -786,7 +968,7 @@ const decoraciones = [
   "💗","🎄"
 ];
 
-const diasPreparados = new Set([8, 9, 10, 11, 12, 13, 14, 15]);
+const diasPreparados = new Set([8, 9, 10, 11, 12, 13, 14, 15, 16, 17]);
 
 const sorpresas = {
 
@@ -869,6 +1051,20 @@ En primera instancia no lo hice por miedo a que criticaras cómo hubiese quedado
 Mi idea siempre fue que te gustara y que quedara tal cual eres. Puede que no sea un muy buen dibujo y no soy dibujante profesional, pero por ti me convertiría en uno.
 
 Por eso lo puse en mi cuarto, para verte cada vez que me levanto. Te amo, mi amor. 💗`
+  },
+
+  16: {
+    dia:16,
+    icono:"🎟️",
+    titulo:"Puerta 16 - Ticket Especial ♡",
+    mensaje:`Hoy tú mandas. Tienes el poder de elegir cualquier lugar para que yo cumpla un reto especial pensado solo para ti. 💗✨`
+  },
+
+  17: {
+    dia:17,
+    icono:"🎬",
+    titulo:"Puerta 17 - Un video para ti ♡",
+    mensaje:`Preparé este videíto especialmente para ti, mi niña hermosa. Espero que te saque una sonrisa enorme. Te amo muchísimo. 💗✨`
   }
 
 };
@@ -899,15 +1095,23 @@ function obtenerFechaHonduras() {
   };
 }
 
+// Medianoche exacta de Honduras (UTC-6 = 06:00 UTC) para los días 18 al 24 de diciembre de 2026
 function fechaApertura(dia) {
   return Date.UTC(2026, 11, dia, 6, 0, 0);
 }
 
 function puedeAbrir(dia) {
-  return (
-    diasPreparados.has(dia) &&
-    Boolean(sorpresas[dia])
-  );
+  if (!diasPreparados.has(dia) || !sorpresas[dia]) {
+    return false;
+  }
+
+  // Días 8 al 17 abiertos sin restricciones
+  if (dia <= 17) {
+    return true;
+  }
+
+  // Días 18 al 24 bloqueados hasta la fecha y hora exacta de Honduras
+  return Date.now() >= fechaApertura(dia);
 }
 
 function tiempoRestante(dia) {
@@ -1043,6 +1247,9 @@ function abrirSorpresa(sorpresa) {
       const extra12 = document.getElementById("extraPuerta12");
       const iframe12 = document.getElementById("iframeCancion12");
       const extra15 = document.getElementById("extraPuerta15");
+      const extra16 = document.getElementById("extraPuerta16");
+      const extra17 = document.getElementById("extraPuerta17");
+      const video17 = document.getElementById("videoSorpresa17");
 
       if(sorpresa.dia === 9) {
         extra9.style.display = "block";
@@ -1066,15 +1273,70 @@ function abrirSorpresa(sorpresa) {
         extra15.style.display = "none";
       }
 
+      if(sorpresa.dia === 16) {
+        extra16.style.display = "block";
+        cargarEstadoTicket16();
+      } else {
+        extra16.style.display = "none";
+      }
+
+      if(sorpresa.dia === 17) {
+        extra17.style.display = "block";
+        video17.currentTime = 0;
+      } else {
+        extra17.style.display = "none";
+        video17.pause();
+      }
+
     },1100);
 
   };
 
 }
 
+function cargarEstadoTicket16() {
+  const estadoGuardado = localStorage.getItem("ticket16_canjeado");
+  const eleccionGuardada = localStorage.getItem("ticket16_eleccion") || "";
+  const input = document.getElementById("inputLugar16");
+  const btn = document.getElementById("btnCanjear16");
+  const msg = document.getElementById("estadoTicket16");
+
+  input.value = eleccionGuardada;
+
+  if (estadoGuardado === "true") {
+    btn.disabled = true;
+    btn.textContent = "✨ Ticket Activado ♡";
+    msg.textContent = eleccionGuardada
+      ? `¡Listo! Elección anotada: "${eleccionGuardada}" 💗`
+      : "¡Ticket activado! Hoy tú mandas, mi amor 💗";
+  } else {
+    btn.disabled = false;
+    btn.textContent = "💖 Activar Ticket Especial";
+    msg.textContent = "";
+  }
+}
+
+function canjearTicket16() {
+  const input = document.getElementById("inputLugar16");
+  const btn = document.getElementById("btnCanjear16");
+  const msg = document.getElementById("estadoTicket16");
+  const eleccion = input.value.trim();
+
+  localStorage.setItem("ticket16_canjeado", "true");
+  localStorage.setItem("ticket16_eleccion", eleccion);
+
+  btn.disabled = true;
+  btn.textContent = "✨ Ticket Activado ♡";
+  msg.textContent = eleccion
+    ? `¡Ticket activado! Elegiste: "${eleccion}" — ¡reto aceptado! 💗`
+    : "¡Ticket activado! Hoy tú eliges el lugar y el reto 💗";
+}
+
 function cerrarModal() {
   document.getElementById("modal").classList.remove("activo");
   document.getElementById("iframeCancion12").src = "";
+  const video17 = document.getElementById("videoSorpresa17");
+  if (video17) video17.pause();
 }
 
 document.getElementById("puertaEntrada").onclick=function() {
@@ -1276,7 +1538,7 @@ function inicializarNeblina() {
 
   canvas.onpointerdown = e => {
     limpiando = true;
-    hlimpiarEnPunto(e);
+    limpiarEnPunto(e);
   };
 
   canvas.onpointermove = e => {
