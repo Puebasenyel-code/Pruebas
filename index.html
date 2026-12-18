@@ -4,1043 +4,171 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Para mi niña Daniela ♡</title>
-
 <style>
-:root {
-  --pink:#ffb6d5;
-  --light:#fff0f7;
-  --dark:#e75c9c;
-  --purple:#e7d4ff;
-  --text:#a64d79;
-}
-
-* {
-  box-sizing:border-box;
-  margin:0;
-  padding:0;
-}
-
-body {
-  min-height:100vh;
-  font-family:'Trebuchet MS',sans-serif;
-  background:linear-gradient(145deg,#ffe4f0,#fff7fb,#f1e4ff);
-  color:var(--text);
-  overflow-x:hidden;
-}
-
-button {font-family:inherit;}
-
-.decoracion {
-  position:fixed;
-  pointer-events:none;
-  z-index:0;
-  opacity:.65;
-  font-size:25px;
-}
-
-.d1 {top:5%;left:5%}
-.d2 {top:22%;right:5%}
-.d3 {bottom:12%;left:4%}
-.d4 {bottom:5%;right:7%}
-
-#pantallaEntrada {
-  position:fixed;
-  inset:0;
-  z-index:100;
-  background:linear-gradient(145deg,#f9c5df,#ffeaf4,#eadbff);
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  align-items:center;
-  text-align:center;
-  padding:25px;
-}
-
-.entrada-texto span {
-  font-size:13px;
-  letter-spacing:2px;
-}
-
-.entrada-texto h1 {
-  font-size:29px;
-  margin:20px 0;
-  color:#df5596;
-}
-
-.entrada-texto p {
-  font-size:15px;
-  line-height:1.6;
-}
-
-.puerta-grande {
-  position:relative;
-  width:190px;
-  height:310px;
-  margin:30px auto 0;
-  border:9px solid #fff1f7;
-  border-radius:12px 12px 4px 4px;
-  background:linear-gradient(90deg,#bd315f,#f16d9f,#c73870);
-  box-shadow:0 12px 30px #a83d7055;
-  color:white;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  align-items:center;
-  gap:22px;
-  cursor:pointer;
-  transform-origin:left center;
-  transition:transform 1.2s ease;
-}
-
-.puerta-grande::before {
-  content:"🎀";
-  font-size:48px;
-}
-
-.puerta-grande.abierta {
-  transform:perspective(900px) rotateY(-105deg);
-}
-
-.numero-puerta {
-  font-size:14px;
-  letter-spacing:2px;
-}
-
-.nombre-puerta {
-  font-size:20px;
-  font-weight:bold;
-}
-
-.picaporte {
-  position:absolute;
-  right:13px;
-  top:50%;
-  width:13px;
-  height:13px;
-  background:#ffe58b;
-  border-radius:50%;
-}
-
-.texto-puerta {
-  margin-top:24px;
-  animation:flotar 1.5s infinite;
-}
-
-.contenedor {
-  position:relative;
-  z-index:1;
-  max-width:650px;
-  margin:auto;
-  padding:25px 16px 45px;
-  text-align:center;
-}
-
-.etiqueta {
-  display:inline-block;
-  padding:9px 18px;
-  background:white;
-  border-radius:30px;
-  font-size:13px;
-  box-shadow:0 4px 12px #e9a9c655;
-}
-
-h1 {
-  margin-top:22px;
-  font-size:clamp(29px,8vw,42px);
-  color:#e75c9c;
-  line-height:1.2;
-}
-
-.subtitulo {
-  margin:14px auto;
-  font-size:15px;
-  line-height:1.7;
-}
-
-.dedicatoria-superior {
-  margin:23px 0;
-  padding:17px;
-  background:#fff8fc;
-  border:2px solid white;
-  border-radius:22px;
-  box-shadow:0 5px 15px #e8a5c533;
-}
-
-.dedicatoria-superior h2 {
-  color:#e65a9d;
-  font-family:cursive;
-  font-size:31px;
-}
-
-.dedicatoria-superior p {
-  color:#b66c91;
-  font-size:12px;
-  margin-top:5px;
-}
-
-.personaje {
-  font-size:65px;
-  margin:20px auto;
-  animation:flotar 3s infinite ease-in-out;
-}
-
-@keyframes flotar {
-  0%,100% {transform:translateY(0)}
-  50% {transform:translateY(-9px)}
-}
-
-.calendario {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:12px;
-  margin-top:27px;
-}
-
-.puerta {
-  min-width:0;
-  min-height:125px;
-  border:4px solid white;
-  border-radius:19px;
-  padding:8px 3px;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  align-items:center;
-  gap:5px;
-  color:white;
-  box-shadow:0 5px 12px #d985ae44;
-  transition:transform .25s;
-  position:relative;
-  overflow:hidden;
-}
-
-.puerta:nth-child(4n+1) {
-  background:linear-gradient(145deg,#ff9fc9,#ec659f);
-}
-
-.puerta:nth-child(4n+2) {
-  background:linear-gradient(145deg,#e6c6ff,#bb8de8);
-}
-
-.puerta:nth-child(4n+3) {
-  background:linear-gradient(145deg,#ffc6d7,#f48aaf);
-}
-
-.puerta:nth-child(4n) {
-  background:linear-gradient(145deg,#f9c5a8,#e99bb0);
-}
-
-.puerta:active:not(:disabled) {
-  transform:scale(.95);
-}
-
-.puerta:disabled {
-  opacity:1;
-  cursor:default;
-}
-
-.icono {
-  font-size:28px;
-}
-
-.numero {
-  font-size:31px;
-  font-weight:bold;
-  text-shadow:0 2px 4px #9d477766;
-}
-
-.estado {
-  font-size:10px;
-  letter-spacing:1px;
-  font-weight:bold;
-}
-
-.contador {
-  font-size:10px;
-  font-weight:bold;
-  background:#a9437766;
-  border-radius:20px;
-  padding:5px 6px;
-  white-space:nowrap;
-}
-
-.final {
-  margin-top:30px;
-  padding:20px;
-  background:#ffffff99;
-  border-radius:20px;
-  line-height:1.8;
-  font-size:14px;
-}
-
-.modal {
-  position:fixed;
-  inset:0;
-  background:#58243f99;
-  display:none;
-  justify-content:center;
-  align-items:center;
-  padding:18px;
-  z-index:200;
-}
-
-.modal.activo {
-  display:flex;
-}
-
-.contenido-modal {
-  position:relative;
-  background:#fff7fb;
-  width:100%;
-  max-width:440px;
-  max-height:90vh;
-  overflow-y:auto;
-  border:5px solid white;
-  border-radius:28px;
-  padding:27px 20px;
-  box-shadow:0 10px 40px #63234244;
-  animation:aparecer .3s ease;
-}
-
-@keyframes aparecer {
-  from {opacity:0;transform:scale(.8)}
-  to {opacity:1;transform:scale(1)}
-}
-
-.cerrar {
-  position:absolute;
-  right:13px;
-  top:12px;
-  border:none;
-  background:#ffe0ed;
-  color:#a64d79;
-  border-radius:50%;
-  width:35px;
-  height:35px;
-  font-size:22px;
-  cursor:pointer;
-  z-index:10;
-}
-
-.puerta-dia-contenedor {
-  text-align:center;
-  padding:15px 0;
-}
-
-.puerta-dia-contenedor h2 {
-  font-size:20px;
-  margin-bottom:10px;
-  color:#df5596;
-}
-
-.puerta-dia-contenedor .puerta-grande {
-  width:155px;
-  height:245px;
-  margin-top:20px;
-}
-
-#avisoPuerta {
-  margin-top:20px;
-  font-size:14px;
-  line-height:1.6;
-}
-
-#detalleSorpresa {
-  text-align:left;
-  padding-top:22px;
-}
-
-.modal-icono {
-  font-size:48px;
-  margin-bottom:10px;
-  text-align:center;
-}
-
-.modal h2 {
-  color:#e75c9c;
-  margin-bottom:14px;
-  font-size:23px;
-  text-align:center;
-}
-
-.mensaje {
-  line-height:1.85;
-  font-size:15px;
-  white-space:pre-line;
-  color:#965a7b;
-}
-
-.boton {
-  margin-top:18px;
-  padding:11px 22px;
-  border:none;
-  border-radius:30px;
-  background:#f477ad;
-  color:white;
-  font-size:14px;
-  cursor:pointer;
-}
-
-.foto-box {
-  margin-top:16px;
-  background:#fff;
-  border:2px solid #ffd6e8;
-  border-radius:20px;
-  padding:12px;
-  text-align:center;
-}
-
-.foto-box img {
-  width:100%;
-  border-radius:14px;
-  border:2px solid #ffb6d5;
-  display:block;
-}
-
-.cancion-box {
-  margin-top:16px;
-  background:#fff;
-  border:2px solid #ffd6e8;
-  border-radius:20px;
-  padding:14px;
-  text-align:center;
-}
-
-.video-wrap {
-  position:relative;
-  width:100%;
-  aspect-ratio:16/9;
-  border-radius:14px;
-  overflow:hidden;
-  border:2px solid #ffb6d5;
-  background:#000;
-}
-
-.video-wrap iframe {
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
-  border:0;
-}
-
-.video-local-box {
-  margin-top:16px;
-  background:#fff;
-  border:2px solid #ffd6e8;
-  border-radius:20px;
-  padding:12px;
-  text-align:center;
-  box-shadow:0 6px 18px #e8a5c533;
-}
-
-.video-local-box video {
-  width:100%;
-  max-height:380px;
-  border-radius:14px;
-  border:2px solid #ffb6d5;
-  background:#000;
-  display:block;
-}
-
-.btn-youtube {
-  display:inline-block;
-  margin-top:12px;
-  padding:9px 18px;
-  border-radius:25px;
-  background:#ffe3f0;
-  color:#b8497e;
-  font-size:13px;
-  font-weight:bold;
-  text-decoration:none;
-}
-
-.puzzle-box {
-  margin-top:16px;
-  background:#fff;
-  border:2px solid #ffd6e8;
-  border-radius:20px;
-  padding:14px;
-  text-align:center;
-}
-
-.puzzle-info {
-  font-size:12.5px;
-  color:#b05884;
-  margin-bottom:10px;
-  line-height:1.5;
-}
-
-.puzzle-controles {
-  display:flex;
-  flex-wrap:wrap;
-  justify-content:center;
-  gap:8px;
-  margin-bottom:12px;
-}
-
-.btn-mini {
-  border:none;
-  background:#ffe3f0;
-  color:#b8497e;
-  font-size:12px;
-  font-weight:bold;
-  padding:7px 14px;
-  border-radius:20px;
-  cursor:pointer;
-}
-
-.btn-mini:hover {
-  background:#ffd0e6;
-}
-
-.puzzle-grid {
-  width:100%;
-  max-width:320px;
-  aspect-ratio:1/1;
-  margin:0 auto;
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  grid-template-rows:repeat(4,1fr);
-  gap:3px;
-  background:#f7cfe2;
-  padding:4px;
-  border-radius:14px;
-  user-select:none;
-}
-
-.pieza {
-  border:1.5px solid rgba(255,255,255,0.85);
-  border-radius:6px;
-  cursor:pointer;
-  background-size:400% 400%;
-  transition:transform .15s, box-shadow .15s, border-color .15s;
-  position:relative;
-}
-
-.pieza.seleccionada {
-  transform:scale(0.94);
-  border-color:#ff2e88;
-  box-shadow:0 0 0 3px #ff85ba88;
-  z-index:2;
-}
-
-.puzzle-estado {
-  margin-top:10px;
-  font-size:13px;
-  font-weight:bold;
-  color:#d94b8c;
-  min-height:20px;
-}
-
-.foto-armada-preview {
-  display:none;
-  margin-top:12px;
-  border-radius:14px;
-  overflow:hidden;
-  border:3px solid #ffb6d5;
-}
-
-.foto-armada-preview img {
-  width:100%;
-  max-height:240px;
-  object-fit:cover;
-  display:block;
-}
-
-.vale-neblina-wrap {
-  margin-top:20px;
-  position:relative;
-  border-radius:20px;
-  overflow:hidden;
-  border:3px dashed #f477ad;
-  background:linear-gradient(145deg,#fff5fa,#f6ebff);
-  box-shadow:0 8px 20px #e59bc033;
-}
-
-.vale-contenido {
-  padding:20px 16px;
-  text-align:center;
-  color:#8f3d68;
-}
-
-.vale-badge {
-  display:inline-block;
-  background:#ffe0ee;
-  color:#d64587;
-  font-size:11px;
-  font-weight:bold;
-  letter-spacing:1.2px;
-  padding:5px 12px;
-  border-radius:20px;
-  margin-bottom:10px;
-}
-
-.vale-titulo {
-  font-size:19px;
-  font-weight:bold;
-  color:#e24e92;
-  margin-bottom:10px;
-}
-
-.vale-texto {
-  font-size:14.5px;
-  line-height:1.75;
-  color:#8c426a;
-}
-
-.ticket-especial-card {
-  margin-top:16px;
-  position:relative;
-  background:linear-gradient(145deg,#fff0f7,#f8eaff);
-  border:2.5px dashed #e75c9c;
-  border-radius:22px;
-  padding:18px 15px;
-  text-align:center;
-  box-shadow:0 10px 24px #e58cb638;
-}
-
-.ticket-especial-card::before,
-.ticket-especial-card::after {
-  content:"";
-  position:absolute;
-  top:50%;
-  transform:translateY(-50%);
-  width:20px;
-  height:20px;
-  background:#fff7fb;
-  border:2.5px dashed #e75c9c;
-  border-radius:50%;
-}
-
-.ticket-especial-card::before {
-  left:-12px;
-}
-
-.ticket-especial-card::after {
-  right:-12px;
-}
-
-.ticket-ribbon {
-  display:inline-block;
-  background:linear-gradient(90deg,#f477ad,#c68df2);
-  color:#fff;
-  font-size:11px;
-  font-weight:bold;
-  letter-spacing:1.4px;
-  padding:5px 14px;
-  border-radius:20px;
-  margin-bottom:10px;
-}
-
-.ticket-subtitulo {
-  font-size:17px;
-  font-weight:bold;
-  color:#df4a8f;
-  margin-bottom:8px;
-}
-
-.ticket-descripcion {
-  font-size:14px;
-  line-height:1.7;
-  color:#8c426a;
-  margin-bottom:14px;
-}
-
-.ticket-lugar-box {
-  background:#ffffffcc;
-  border:1.5px solid #ffd1e6;
-  border-radius:16px;
-  padding:12px;
-  margin-bottom:14px;
-  text-align:left;
-}
-
-.ticket-lugar-box label {
-  display:block;
-  font-size:12px;
-  font-weight:bold;
-  color:#b8497e;
-  margin-bottom:6px;
-}
-
-.ticket-lugar-input {
-  width:100%;
-  padding:9px 12px;
-  border:1.5px solid #f5b6d3;
-  border-radius:12px;
-  font-family:inherit;
-  font-size:13.5px;
-  color:#8f3d68;
-  background:#fff;
-  outline:none;
-}
-
-.ticket-lugar-input:focus {
-  border-color:#e75c9c;
-  box-shadow:0 0 0 3px #ffb6d555;
-}
-
-.btn-canjear {
-  border:none;
-  background:linear-gradient(90deg,#e75c9c,#f477ad);
-  color:#fff;
-  font-size:13.5px;
-  font-weight:bold;
-  padding:10px 20px;
-  border-radius:25px;
-  cursor:pointer;
-  box-shadow:0 6px 15px #e75c9c44;
-  transition:transform .2s ease, opacity .2s ease;
-}
-
-.btn-canjear:hover:not(:disabled) {
-  transform:translateY(-1px);
-}
-
-.btn-canjear:disabled {
-  background:#c99cb3;
-  box-shadow:none;
-  cursor:default;
-}
-
-.ticket-estado-msg {
-  margin-top:10px;
-  font-size:13px;
-  font-weight:bold;
-  color:#cf3f82;
-  min-height:18px;
-}
-
-/* Estilos Día 18: Vela de deseos */
-.vela-dia18-card {
-  margin-top:16px;
-  background:linear-gradient(145deg,#fff2f8,#f7ebff);
-  border:2px solid #ffd1e6;
-  border-radius:22px;
-  padding:18px 15px;
-  text-align:center;
-  box-shadow:0 10px 24px #e58cb638;
-}
-
-.escena-vela {
-  position:relative;
-  height:165px;
-  display:flex;
-  flex-direction:column;
-  justify-content:flex-end;
-  align-items:center;
-  margin:6px auto 16px;
-}
-
-.llama-vela {
-  width:22px;
-  height:40px;
-  background:radial-gradient(circle at 50% 72%, #fff8b8 0%, #ffb74d 48%, #ff6584 88%, transparent 100%);
-  border-radius:50% 50% 35% 35% / 65% 65% 35% 35%;
-  box-shadow:0 0 18px #ffb74d, 0 0 36px #ff8ec2;
-  animation:parpadeoVela 1.2s infinite alternate ease-in-out;
-  margin-bottom:-3px;
-  z-index:2;
-  transition:opacity .45s ease, transform .45s ease;
-}
-
-.llama-vela.apagada {
-  opacity:0;
-  transform:scale(0.2) translateY(-10px);
-  animation:none;
-}
-
-.humo-vela {
-  position:absolute;
-  top:20px;
-  font-size:22px;
-  opacity:0;
-  pointer-events:none;
-  z-index:3;
-  transition:all 1.1s ease;
-}
-
-.humo-vela.activo {
-  opacity:0.9;
-  transform:translateY(-38px) scale(1.35);
-}
-
-.pabilo-vela {
-  width:4px;
-  height:11px;
-  background:#5c3d4e;
-  border-radius:2px;
-  z-index:1;
-}
-
-.cuerpo-vela-rosa {
-  width:68px;
-  height:96px;
-  background:linear-gradient(90deg,#ff94c2 0%,#ffd6e9 38%,#ff7eb6 100%);
-  border-radius:12px 12px 6px 6px;
-  box-shadow:inset 0 -10px 16px rgba(199,56,112,0.2), 0 8px 16px rgba(231,92,156,0.25);
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  cursor:pointer;
-}
-
-.cuerpo-vela-rosa::before {
-  content:"♡";
-  color:rgba(255,255,255,0.9);
-  font-size:22px;
-}
-
-.plato-vela-lila {
-  width:112px;
-  height:13px;
-  background:linear-gradient(90deg,#ebd0ff,#ffffff,#ebd0ff);
-  border-radius:50%;
-  box-shadow:0 5px 12px rgba(166,77,121,0.18);
-  margin-top:-3px;
-}
-
-@keyframes parpadeoVela {
-  0% {transform:scale(1) rotate(-2deg);}
-  50% {transform:scale(1.06) rotate(2deg);}
-  100% {transform:scale(0.96) rotate(-1deg);}
-}
-
-.input-deseo-18 {
-  width:100%;
-  padding:10px 13px;
-  border:1.5px solid #f5b6d3;
-  border-radius:14px;
-  background:#fff;
-  color:#8f3d68;
-  font-family:inherit;
-  font-size:13.5px;
-  outline:none;
-  margin-bottom:12px;
-}
-
-.input-deseo-18:focus {
-  border-color:#e75c9c;
-  box-shadow:0 0 0 3px #ffb6d555;
-}
-
-.btn-pedir-deseo {
-  width:100%;
-  padding:11px 18px;
-  border:none;
-  border-radius:25px;
-  background:linear-gradient(90deg,#e75c9c,#f477ad);
-  color:#fff;
-  font-size:13.5px;
-  font-weight:bold;
-  cursor:pointer;
-  box-shadow:0 6px 15px #e75c9c44;
-  transition:transform .2s ease;
-}
-
-.btn-pedir-deseo:hover {
-  transform:translateY(-1px);
-}
-
-.caja-deseo-revelado {
-  display:none;
-  margin-top:16px;
-  background:#ffffffd9;
-  border:1.5px dashed #f477ad;
-  border-radius:18px;
-  padding:15px 14px;
-  text-align:left;
-  animation:aparecer .45s ease;
-}
-
-.caja-deseo-revelado p {
-  font-size:14px;
-  line-height:1.72;
-  color:#8c426a;
-  margin-bottom:10px;
-}
-
-.caja-deseo-revelado p:last-child {
-  margin-bottom:0;
-}
-
-.badge-deseo-18 {
-  background:#ffe3f0;
-  color:#cf3f82;
-  padding:9px 12px;
-  border-radius:12px;
-  font-size:13px;
-  font-weight:bold;
-  text-align:center;
-  margin-top:10px;
-}
-
-.capa-neblina {
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
-  touch-action:none;
-  cursor:grab;
-  transition:opacity .6s ease;
-  z-index:4;
-}
-
-.capa-neblina:active {
-  cursor:grabbing;
-}
-
-.capa-neblina.limpiada {
-  opacity:0;
-  pointer-events:none;
-}
-
-.hint-neblina {
-  position:absolute;
-  bottom:8px;
-  left:50%;
-  transform:translateX(-50%);
-  background:rgba(255,255,255,0.88);
-  color:#b64b80;
-  font-size:11.5px;
-  font-weight:bold;
-  padding:4px 12px;
-  border-radius:20px;
-  z-index:5;
-  pointer-events:none;
-  white-space:nowrap;
-  transition:opacity .4s ease;
-}
-
-.hint-neblina.oculto {
-  opacity:0;
-}
-
-@media(max-width:380px) {
-  .calendario {gap:8px}
-  .puerta {min-height:112px}
-  .numero {font-size:27px}
-  .contador {font-size:9px}
-}
+:root{--pink:#ffb6d5;--light:#fff0f7;--dark:#e75c9c;--purple:#e7d4ff;--text:#a64d79}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;font-family:'Trebuchet MS',sans-serif;background:linear-gradient(145deg,#ffe4f0,#fff7fb,#f1e4ff);color:var(--text);overflow-x:hidden}
+button{font-family:inherit}
+.decoracion{position:fixed;pointer-events:none;z-index:0;opacity:.65;font-size:25px}
+.d1{top:5%;left:5%}.d2{top:22%;right:5%}.d3{bottom:12%;left:4%}.d4{bottom:5%;right:7%}
+#pantallaEntrada{position:fixed;inset:0;z-index:100;background:linear-gradient(145deg,#f9c5df,#ffeaf4,#eadbff);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:25px}
+.entrada-texto span{font-size:13px;letter-spacing:2px}
+.entrada-texto h1{font-size:29px;margin:20px 0;color:#df5596}
+.entrada-texto p{font-size:15px;line-height:1.6}
+.puerta-grande{position:relative;width:190px;height:310px;margin:30px auto 0;border:9px solid #fff1f7;border-radius:12px 12px 4px 4px;background:linear-gradient(90deg,#bd315f,#f16d9f,#c73870);box-shadow:0 12px 30px #a83d7055;color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:22px;cursor:pointer;transform-origin:left center;transition:transform 1.2s ease}
+.puerta-grande::before{content:"🎀";font-size:48px}
+.puerta-grande.abierta{transform:perspective(900px) rotateY(-105deg)}
+.numero-puerta{font-size:14px;letter-spacing:2px}
+.nombre-puerta{font-size:20px;font-weight:bold}
+.picaporte{position:absolute;right:13px;top:50%;width:13px;height:13px;background:#ffe58b;border-radius:50%}
+.texto-puerta{margin-top:24px;animation:flotar 1.5s infinite}
+.contenedor{position:relative;z-index:1;max-width:650px;margin:auto;padding:25px 16px 45px;text-align:center}
+.etiqueta{display:inline-block;padding:9px 18px;background:#fff;border-radius:30px;font-size:13px;box-shadow:0 4px 12px #e9a9c655}
+h1{margin-top:22px;font-size:clamp(29px,8vw,42px);color:#e75c9c;line-height:1.2}
+.subtitulo{margin:14px auto;font-size:15px;line-height:1.7}
+.dedicatoria-superior{margin:23px 0;padding:17px;background:#fff8fc;border:2px solid #fff;border-radius:22px;box-shadow:0 5px 15px #e8a5c533}
+.dedicatoria-superior h2{color:#e65a9d;font-family:cursive;font-size:31px}
+.dedicatoria-superior p{color:#b66c91;font-size:12px;margin-top:5px}
+.personaje{font-size:65px;margin:20px auto;animation:flotar 3s infinite ease-in-out}
+@keyframes flotar{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.calendario{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:27px}
+.puerta{min-width:0;min-height:125px;border:4px solid #fff;border-radius:19px;padding:8px 3px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;color:#fff;box-shadow:0 5px 12px #d985ae44;transition:transform .25s;position:relative;overflow:hidden}
+.puerta:nth-child(4n+1){background:linear-gradient(145deg,#ff9fc9,#ec659f)}
+.puerta:nth-child(4n+2){background:linear-gradient(145deg,#e6c6ff,#bb8de8)}
+.puerta:nth-child(4n+3){background:linear-gradient(145deg,#ffc6d7,#f48aaf)}
+.puerta:nth-child(4n){background:linear-gradient(145deg,#f9c5a8,#e99bb0)}
+.puerta:active:not(:disabled){transform:scale(.95)}
+.puerta:disabled{opacity:1;cursor:default}
+.icono{font-size:28px}.numero{font-size:31px;font-weight:bold;text-shadow:0 2px 4px #9d477766}
+.estado{font-size:10px;letter-spacing:1px;font-weight:bold}
+.contador{font-size:10px;font-weight:bold;background:#a9437766;border-radius:20px;padding:5px 6px;white-space:nowrap}
+.final{margin-top:30px;padding:20px;background:#ffffff99;border-radius:20px;line-height:1.8;font-size:14px}
+.modal{position:fixed;inset:0;background:#58243f99;display:none;justify-content:center;align-items:center;padding:18px;z-index:200}
+.modal.activo{display:flex}
+.contenido-modal{position:relative;background:#fff7fb;width:100%;max-width:440px;max-height:90vh;overflow-y:auto;border:5px solid #fff;border-radius:28px;padding:27px 20px;box-shadow:0 10px 40px #63234244;animation:aparecer .3s ease}
+@keyframes aparecer{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:scale(1)}}
+.cerrar{position:absolute;right:13px;top:12px;border:none;background:#ffe0ed;color:#a64d79;border-radius:50%;width:35px;height:35px;font-size:22px;cursor:pointer;z-index:10}
+.puerta-dia-contenedor{text-align:center;padding:15px 0}
+.puerta-dia-contenedor h2{font-size:20px;margin-bottom:10px;color:#df5596}
+.puerta-dia-contenedor .puerta-grande{width:155px;height:245px;margin-top:20px}
+#avisoPuerta{margin-top:20px;font-size:14px;line-height:1.6}
+#detalleSorpresa{text-align:left;padding-top:22px}
+.modal-icono{font-size:48px;margin-bottom:10px;text-align:center}
+.modal h2{color:#e75c9c;margin-bottom:14px;font-size:23px;text-align:center}
+.mensaje{line-height:1.85;font-size:15px;white-space:pre-line;color:#965a7b}
+.boton{margin-top:18px;padding:11px 22px;border:none;border-radius:30px;background:#f477ad;color:#fff;font-size:14px;cursor:pointer}
+.foto-box,.cancion-box,.video-local-box,.puzzle-box{margin-top:16px;background:#fff;border:2px solid #ffd6e8;border-radius:20px;padding:14px;text-align:center}
+.video-local-box{padding:12px;box-shadow:0 6px 18px #e8a5c533}
+.foto-box img{width:100%;border-radius:14px;border:2px solid #ffb6d5;display:block}
+.video-wrap{position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:2px solid #ffb6d5;background:#000}
+.video-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.video-local-box video{width:100%;max-height:380px;border-radius:14px;border:2px solid #ffb6d5;background:#000;display:block}
+.btn-youtube{display:inline-block;margin-top:12px;padding:9px 18px;border-radius:25px;background:#ffe3f0;color:#b8497e;font-size:13px;font-weight:bold;text-decoration:none}
+.puzzle-info{font-size:12.5px;color:#b05884;margin-bottom:10px;line-height:1.5}
+.puzzle-controles{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:12px}
+.btn-mini{border:none;background:#ffe3f0;color:#b8497e;font-size:12px;font-weight:bold;padding:7px 14px;border-radius:20px;cursor:pointer}
+.btn-mini:hover{background:#ffd0e6}
+.puzzle-grid{width:100%;max-width:320px;aspect-ratio:1/1;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);gap:3px;background:#f7cfe2;padding:4px;border-radius:14px;user-select:none}
+.pieza{border:1.5px solid rgba(255,255,255,.85);border-radius:6px;cursor:pointer;background-size:400% 400%;transition:transform .15s,box-shadow .15s,border-color .15s;position:relative}
+.pieza.seleccionada{transform:scale(.94);border-color:#ff2e88;box-shadow:0 0 0 3px #ff85ba88;z-index:2}
+.puzzle-estado{margin-top:10px;font-size:13px;font-weight:bold;color:#d94b8c;min-height:20px}
+.foto-armada-preview{display:none;margin-top:12px;border-radius:14px;overflow:hidden;border:3px solid #ffb6d5}
+.foto-armada-preview img{width:100%;max-height:240px;object-fit:cover;display:block}
+.vale-neblina-wrap{margin-top:20px;position:relative;border-radius:20px;overflow:hidden;border:3px dashed #f477ad;background:linear-gradient(145deg,#fff5fa,#f6ebff);box-shadow:0 8px 20px #e59bc033}
+.vale-contenido{padding:20px 16px;text-align:center;color:#8f3d68}
+.vale-badge,.ticket-ribbon{display:inline-block;font-size:11px;font-weight:bold;padding:5px 14px;border-radius:20px;margin-bottom:10px}
+.vale-badge{background:#ffe0ee;color:#d64587;letter-spacing:1.2px}
+.vale-titulo{font-size:19px;font-weight:bold;color:#e24e92;margin-bottom:10px}
+.vale-texto{font-size:14.5px;line-height:1.75;color:#8c426a}
+.ticket-especial-card,.vela-dia18-card{margin-top:16px;position:relative;background:linear-gradient(145deg,#fff0f7,#f8eaff);border:2.5px dashed #e75c9c;border-radius:22px;padding:18px 15px;text-align:center;box-shadow:0 10px 24px #e58cb638}
+.vela-dia18-card{background:linear-gradient(145deg,#fff2f8,#f7ebff);border:2px solid #ffd1e6}
+.ticket-especial-card::before,.ticket-especial-card::after{content:"";position:absolute;top:50%;transform:translateY(-50%);width:20px;height:20px;background:#fff7fb;border:2.5px dashed #e75c9c;border-radius:50%}
+.ticket-especial-card::before{left:-12px}.ticket-especial-card::after{right:-12px}
+.ticket-ribbon{background:linear-gradient(90deg,#f477ad,#c68df2);color:#fff;letter-spacing:1.4px}
+.ticket-subtitulo{font-size:17px;font-weight:bold;color:#df4a8f;margin-bottom:8px}
+.ticket-descripcion{font-size:14px;line-height:1.7;color:#8c426a;margin-bottom:14px}
+.ticket-lugar-box{background:#ffffffcc;border:1.5px solid #ffd1e6;border-radius:16px;padding:12px;margin-bottom:14px;text-align:left}
+.ticket-lugar-box label{display:block;font-size:12px;font-weight:bold;color:#b8497e;margin-bottom:6px}
+.ticket-lugar-input,.input-deseo-18{width:100%;padding:9px 12px;border:1.5px solid #f5b6d3;border-radius:12px;font-family:inherit;font-size:13.5px;color:#8f3d68;background:#fff;outline:none}
+.input-deseo-18{padding:10px 13px;border-radius:14px;margin-bottom:12px}
+.ticket-lugar-input:focus,.input-deseo-18:focus{border-color:#e75c9c;box-shadow:0 0 0 3px #ffb6d555}
+.btn-canjear,.btn-pedir-deseo{border:none;background:linear-gradient(90deg,#e75c9c,#f477ad);color:#fff;font-size:13.5px;font-weight:bold;padding:10px 20px;border-radius:25px;cursor:pointer;box-shadow:0 6px 15px #e75c9c44;transition:transform .2s ease,opacity .2s ease}
+.btn-pedir-deseo{width:100%;padding:11px 18px}
+.btn-canjear:hover:not(:disabled),.btn-pedir-deseo:hover{transform:translateY(-1px)}
+.btn-canjear:disabled{background:#c99cb3;box-shadow:none;cursor:default}
+.ticket-estado-msg{margin-top:10px;font-size:13px;font-weight:bold;color:#cf3f82;min-height:18px}
+.escena-vela{position:relative;height:165px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;margin:6px auto 16px}
+.llama-vela{width:22px;height:40px;background:radial-gradient(circle at 50% 72%,#fff8b8 0%,#ffb74d 48%,#ff6584 88%,transparent 100%);border-radius:50% 50% 35% 35%/65% 65% 35% 35%;box-shadow:0 0 18px #ffb74d,0 0 36px #ff8ec2;animation:parpadeoVela 1.2s infinite alternate ease-in-out;margin-bottom:-3px;z-index:2;transition:opacity .45s ease,transform .45s ease}
+.llama-vela.apagada{opacity:0;transform:scale(.2) translateY(-10px);animation:none}
+.humo-vela{position:absolute;top:20px;font-size:22px;opacity:0;pointer-events:none;z-index:3;transition:all 1.1s ease}
+.humo-vela.activo{opacity:.9;transform:translateY(-38px) scale(1.35)}
+.pabilo-vela{width:4px;height:11px;background:#5c3d4e;border-radius:2px;z-index:1}
+.cuerpo-vela-rosa{width:68px;height:96px;background:linear-gradient(90deg,#ff94c2 0%,#ffd6e9 38%,#ff7eb6 100%);border-radius:12px 12px 6px 6px;box-shadow:inset 0 -10px 16px rgba(199,56,112,.2),0 8px 16px rgba(231,92,156,.25);display:flex;justify-content:center;align-items:center;cursor:pointer}
+.cuerpo-vela-rosa::before{content:"♡";color:rgba(255,255,255,.9);font-size:22px}
+.plato-vela-lila{width:112px;height:13px;background:linear-gradient(90deg,#ebd0ff,#fff,#ebd0ff);border-radius:50%;box-shadow:0 5px 12px rgba(166,77,121,.18);margin-top:-3px}
+@keyframes parpadeoVela{0%{transform:scale(1) rotate(-2deg)}50%{transform:scale(1.06) rotate(2deg)}100%{transform:scale(.96) rotate(-1deg)}}
+.caja-deseo-revelado{display:none;margin-top:16px;background:#ffffffd9;border:1.5px dashed #f477ad;border-radius:18px;padding:15px 14px;text-align:left;animation:aparecer .45s ease}
+.caja-deseo-revelado p{font-size:14px;line-height:1.72;color:#8c426a;margin-bottom:10px}
+.caja-deseo-revelado p:last-child{margin-bottom:0}
+.badge-deseo-18{background:#ffe3f0;color:#cf3f82;padding:9px 12px;border-radius:12px;font-size:13px;font-weight:bold;text-align:center;margin-top:10px}
+.capa-neblina{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;transition:opacity .6s ease;z-index:4}
+.capa-neblina:active{cursor:grabbing}.capa-neblina.limpiada{opacity:0;pointer-events:none}
+.hint-neblina{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);background:rgba(255,255,255,.88);color:#b64b80;font-size:11.5px;font-weight:bold;padding:4px 12px;border-radius:20px;z-index:5;pointer-events:none;white-space:nowrap;transition:opacity .4s ease}
+.hint-neblina.oculto{opacity:0}
+@media(max-width:380px){.calendario{gap:8px}.puerta{min-height:112px}.numero{font-size:27px}.contador{font-size:9px}}
 </style>
 </head>
-
 <body>
-
-<div class="decoracion d1">🎀</div>
-<div class="decoracion d2">💗</div>
-<div class="decoracion d3">⭐</div>
-<div class="decoracion d4">🌸</div>
+<div class="decoracion d1">🎀</div><div class="decoracion d2">💗</div><div class="decoracion d3">⭐</div><div class="decoracion d4">🌸</div>
 
 <div id="pantallaEntrada">
-
   <div class="entrada-texto">
     <span>🎀 UNA SORPRESA PARA TI 🎀</span>
     <h1>Bienvenida, mi niña Daniela</h1>
-    <p>
-      He preparado algo muy especial para ti.<br>
-      Toca la puerta para descubrirlo. 💗
-    </p>
+    <p>He preparado algo muy especial para ti.<br>Toca la puerta para descubrirlo. 💗</p>
   </div>
-
-  <button class="puerta-grande" id="puertaEntrada">
-    <span class="numero-puerta">BIENVENIDA</span>
-    <span class="nombre-puerta">Mi amor ♡</span>
-    <span class="picaporte"></span>
-  </button>
-
+  <button class="puerta-grande" id="puertaEntrada"><span class="numero-puerta">BIENVENIDA</span><span class="nombre-puerta">Mi amor ♡</span><span class="picaporte"></span></button>
   <p class="texto-puerta">🚪 Toca para abrir 🚪</p>
-
 </div>
 
 <main class="contenedor" id="calendarioPrincipal">
-
   <div class="etiqueta">🎄 17 DÍAS DE AMOR 🎄</div>
-
-  <h1>
-    Calendario de Adviento<br>
-    para ti, mi niña Daniela ♡
-  </h1>
-
-  <p class="subtitulo">
-    Preparé algo muy especial para ti.<br>
-    Una sorpresita por cada día hasta Navidad. 💗
-  </p>
-
+  <h1>Calendario de Adviento<br>para ti, mi niña Daniela ♡</h1>
+  <p class="subtitulo">Preparé algo muy especial para ti.<br>Una sorpresita por cada día hasta Navidad. 💗</p>
   <div class="personaje">🎀🐱</div>
-
-  <div class="dedicatoria-superior">
-    <h2>Preciosa ♡</h2>
-    <p>Un diciembre creado especialmente para ti 🎀</p>
-  </div>
-
+  <div class="dedicatoria-superior"><h2>Preciosa ♡</h2><p>Un diciembre creado especialmente para ti 🎀</p></div>
   <h3>Elige una puertita, mi amor 💕</h3>
-
   <section class="calendario" id="calendario"></section>
-
-  <div class="final">
-    💌 Cada día tiene una sorpresa esperándote.
-    <br>
-    Con muchísimo cariño. 🎀
-  </div>
-
+  <div class="final">💌 Cada día tiene una sorpresa esperándote.<br>Con muchísimo cariño. 🎀</div>
 </main>
 
 <div class="modal" id="modal">
-
   <div class="contenido-modal">
-
     <button class="cerrar" onclick="cerrarModal()">×</button>
-
     <div id="puertaDiaContenedor" class="puerta-dia-contenedor">
-
       <h2>🎀 Una sorpresa para ti 🎀</h2>
-
-      <button id="puertaDia" class="puerta-grande">
-        <span class="numero-puerta">UNA SORPRESA</span>
-        <span class="nombre-puerta">Para ti 💗</span>
-        <span class="picaporte"></span>
-      </button>
-
+      <button id="puertaDia" class="puerta-grande"><span class="numero-puerta">UNA SORPRESA</span><span class="nombre-puerta">Para ti 💗</span><span class="picaporte"></span></button>
       <p id="avisoPuerta">Toca para descubrirla 💕</p>
-
     </div>
 
     <div id="detalleSorpresa" style="display:none">
-
       <div class="modal-icono" id="modalIcono">🎀</div>
-
       <h2 id="modalTitulo">Día 1</h2>
-
       <p class="mensaje" id="modalMensaje"></p>
 
       <div id="extraPuerta9" style="display:none">
         <div class="puzzle-box">
-          <div class="puzzle-info">
-            🧩 <strong>Rompecabezas 4×4 (16 piezas):</strong> toca una pieza y luego otra para intercambiarlas. ¡Las piezas no están numeradas para hacerlo más emocionante!
-          </div>
-
-          <div class="puzzle-controles">
-            <button type="button" class="btn-mini" onclick="reiniciarPuzzle()">🔀 Mezclar de nuevo</button>
-          </div>
-
+          <div class="puzzle-info">🧩 <strong>Rompecabezas 4×4 (16 piezas):</strong> toca una pieza y luego otra para intercambiarlas. ¡Las piezas no están numeradas para hacerlo más emocionante!</div>
+          <div class="puzzle-controles"><button type="button" class="btn-mini" onclick="reiniciarPuzzle()">🔀 Mezclar de nuevo</button></div>
           <div class="puzzle-grid" id="puzzleGrid"></div>
           <div class="puzzle-estado" id="puzzleEstado"></div>
-
-          <div class="foto-armada-preview" id="fotoArmadaPreview">
-            <img src="Screenshot_20261208_160410_Gallery.jpg" alt="Recuerdito armado">
-          </div>
+          <div class="foto-armada-preview" id="fotoArmadaPreview"><img src="Screenshot_20261208_160410_Gallery.jpg" alt="Recuerdito armado"></div>
         </div>
-
         <div class="vale-neblina-wrap" id="valeNeblinaWrap">
           <div class="vale-contenido">
             <span class="vale-badge">✨ VALE ESPECIAL ✨</span>
             <div class="vale-titulo">🎟️ Vale Sin Fecha Límite</div>
-            <p class="vale-texto">
-              ¿Sabes algo que me gusta? Verte feliz. Cuando estás feliz se te resplandecen esos cachetitos bien bonitos; te ves muy preciosa. Voy a hacer lo que esté a mi alcance siempre para verte igual de feliz.<br><br>
-              Parte de eso: aquí tienes un vale sin fecha límite para hacerte todas las tareas por el resto de la universidad, siempre y cuando esté en mi poder hacerlo. Quiero que sepas que te amo mucho. 💗
-            </p>
+            <p class="vale-texto">¿Sabes algo que me gusta? Verte feliz. Cuando estás feliz se te resplandecen esos cachetitos bien bonitos; te ves muy preciosa. Voy a hacer lo que esté a mi alcance siempre para verte igual de feliz.<br><br>Parte de eso: aquí tienes un vale sin fecha límite para hacerte todas las tareas por el resto de la universidad, siempre y cuando esté en mi poder hacerlo. Quiero que sepas que te amo mucho. 💗</p>
           </div>
           <canvas id="canvasNeblina" class="capa-neblina"></canvas>
           <div class="hint-neblina" id="hintNeblina">🌫️ Pasa tu dedo aquí para limpiar la neblina</div>
@@ -1049,65 +177,26 @@ h1 {
 
       <div id="extraPuerta12" style="display:none">
         <div class="cancion-box">
-          <div class="video-wrap">
-            <iframe
-              id="iframeCancion12"
-              src=""
-              title="Canción para ti"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowfullscreen>
-            </iframe>
-          </div>
-          <a class="btn-youtube" href="https://youtu.be/c2Z97K_0igw?si=Jr8bA9DVZa5LK9PE" target="_blank" rel="noopener noreferrer">
-            🎵 Abrir canción en YouTube
-          </a>
+          <div class="video-wrap"><iframe id="iframeCancion12" src="" title="Canción para ti" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+          <a class="btn-youtube" href="https://youtu.be/c2Z97K_0igw?si=Jr8bA9DVZa5LK9PE" target="_blank" rel="noopener noreferrer">🎵 Abrir canción en YouTube</a>
         </div>
       </div>
 
-      <div id="extraPuerta15" style="display:none">
-        <div class="foto-box">
-          <img src="image_e96608.jpg" alt="Dibujo para ti">
-        </div>
-      </div>
+      <div id="extraPuerta15" style="display:none"><div class="foto-box"><img src="image_e96608.jpg" alt="Dibujo para ti"></div></div>
 
       <div id="extraPuerta16" style="display:none">
         <div class="ticket-especial-card">
           <span class="ticket-ribbon">🎟️ PASE ESPECIAL · DÍA 16 🎟️</span>
           <div class="ticket-subtitulo">Hoy tú mandas, mi amor ♡</div>
-          <p class="ticket-descripcion">
-            Tienes el poder de elegir cualquier lugar para que yo cumpla un reto especial pensado solo para ti. Pide lo que quieras y ahí estaré para cumplirlo con todo mi cariño. 💗✨
-          </p>
-
-          <div class="ticket-lugar-box">
-            <label for="inputLugar16">📍 ¿Qué lugar eliges y cuál será mi reto?</label>
-            <input
-              type="text"
-              id="inputLugar16"
-              class="ticket-lugar-input"
-              placeholder="Ej. Un café / parque / reto sorpresa..."
-              maxlength="140"
-            >
-          </div>
-
-          <button type="button" class="btn-canjear" id="btnCanjear16" onclick="canjearTicket16()">
-            💖 Activar Ticket Especial
-          </button>
-
+          <p class="ticket-descripcion">Tienes el poder de elegir cualquier lugar para que yo cumpla un reto especial pensado solo para ti. Pide lo que quieras y ahí estaré para cumplirlo con todo mi cariño. 💗✨</p>
+          <div class="ticket-lugar-box"><label for="inputLugar16">📍 ¿Qué lugar eliges y cuál será mi reto?</label><input type="text" id="inputLugar16" class="ticket-lugar-input" placeholder="Ej. Un café / parque / reto sorpresa..." maxlength="140"></div>
+          <button type="button" class="btn-canjear" id="btnCanjear16" onclick="canjearTicket16()">💖 Activar Ticket Especial</button>
           <div class="ticket-estado-msg" id="estadoTicket16"></div>
         </div>
       </div>
 
       <div id="extraPuerta17" style="display:none">
-        <div class="video-local-box">
-          <video
-            id="videoSorpresa17"
-            controls
-            playsinline
-            preload="metadata">
-            <source src="lv_0_20261210151621.mp4" type="video/mp4">
-            Tu navegador no soporta la reproducción de video.
-          </video>
-        </div>
+        <div class="video-local-box"><video id="videoSorpresa17" controls playsinline preload="metadata"><source src="lv_0_20261210151621.mp4" type="video/mp4">Tu navegador no soporta la reproducción de video.</video></div>
       </div>
 
       <div id="extraPuerta18" style="display:none">
@@ -1119,19 +208,8 @@ h1 {
             <div class="cuerpo-vela-rosa" onclick="pedirDeseo18()" title="Toca para pedir tu deseo"></div>
             <div class="plato-vela-lila"></div>
           </div>
-
-          <input
-            type="text"
-            id="inputDeseo18"
-            class="input-deseo-18"
-            placeholder="Escribe tu deseo aquí (opcional)..."
-            maxlength="160"
-          >
-
-          <button type="button" class="btn-pedir-deseo" id="btnDeseo18" onclick="pedirDeseo18()">
-            🕯️ Pedir mi deseo y soplar la velita ♡
-          </button>
-
+          <input type="text" id="inputDeseo18" class="input-deseo-18" placeholder="Escribe tu deseo aquí (opcional)..." maxlength="160">
+          <button type="button" class="btn-pedir-deseo" id="btnDeseo18" onclick="pedirDeseo18()">🕯️ Pedir mi deseo y soplar la velita ♡</button>
           <div class="caja-deseo-revelado" id="cajaDeseo18">
             <p>Mi amor, hoy encendí esta velita rosa —tu color favorito— especialmente para que pidas un deseo bien bonito, porque te mereces todo lo mejor.</p>
             <p>Eres una niña demasiado preciosa en todos los aspectos: esa carita tierna que tienes, lo blanquita que eres, tus ojos grandes y esos cachetitos grandes me enamoran cada día más.</p>
@@ -1143,684 +221,202 @@ h1 {
         </div>
       </div>
 
-      <div style="text-align:center">
-        <button class="boton" onclick="cerrarModal()">
-          Cerrar 💗
-        </button>
-      </div>
-
+      <div style="text-align:center"><button class="boton" onclick="cerrarModal()">Cerrar 💗</button></div>
     </div>
-
   </div>
 </div>
 
 <script>
-
-const ZONA_HORARIA_NOVIA = "America/Tegucigalpa";
-
-const decoraciones = [
-  "🎀","💗","🎁","🌸","🐱",
-  "💕","⭐","🧸","💝","🌷",
-  "🎀","💖","🎁","🐱","✨",
-  "💗","🎄"
-];
-
-const diasPreparados = new Set([8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]);
-
-const sorpresas = {
-
-  8: {
-    dia:8,
-    icono:"💌",
-    titulo:"Día 1 - Mi niña Daniela ♡",
-    mensaje:`Hoy empieza la misión: hacer que diciembre sea igual de bonito que tú. Espera… que esto apenas arranca. 💗
-
-Quiero decirte lo mucho que te amo y lo mucho que deseo tenerte a mi lado.
-
-No soy tan expresivo, pero sabes que tú me has enseñado a serlo. Tú sacas esa parte de mí.
-
-Por lo linda que eres, quiero que sepas que estoy muy feliz de compartir contigo esta Navidad juntos.
-
-Durante los próximos días te diré todas las razones por las que quiero que te quedes conmigo para siempre.
-
-Te amo mucho, mi amor. Cada día te pones más linda. ❤️
-
-ATT: Ángel ♡`
-  },
-
-  9: {
-    dia:9,
-    icono:"🧩",
-    titulo:"Puerta 9 - Querida doctora ♡",
-    mensaje:`Querida doctora:
-
-Aquí un recuerdito de nosotros; ármalo y ve lo preciosos que nos vemos.
-Te amo mucho.`
-  },
-
-  10: {
-    dia:10,
-    icono:"🥞",
-    titulo:"Puerta 10 - Buenos días, mi amor ♡",
-    mensaje:`Buenos días, mi amor. Hoy empieza el día con energía porque el desayuno corre por mi cuenta. ¡Te amo!
-
-Con lo que te gusta ♡`
-  },
-
-  11: {
-    dia:11,
-    icono:"🫂",
-    titulo:"Puerta 11 - Para ti ♡",
-    mensaje:`Hoy no hay algo material, pero sí un abrazo gigante. 💗`
-  },
-
-  12: {
-    dia:12,
-    icono:"🎶",
-    titulo:"Puerta 12 - Para ti, Preciosa ♡",
-    mensaje:`Te dejo esta canción, Preciosa. Contigo pierdo la cabeza y mi sueño favorito sigue siendo mimarte los cachetitos, blanquita... y follarte ese culo, mi amor. 💗🔥`
-  },
-
-  13: {
-    dia:13,
-    icono:"♏",
-    titulo:"Puerta 13 - Escorpio ♏✨",
-    mensaje:`Escorpio ♏✨
-
-Hoy los astros dicen que te verás hermosa sin esfuerzo, como siempre, porque estás bien preciosa y tienes una luz que enamora. Que hoy te sobren motivos para sonreír y muchos cariñitos que te recuerden lo mucho que vales. 💗`
-  },
-
-  14: {
-    dia:14,
-    icono:"⭐",
-    titulo:"Puerta 14 - Para ti, mi amor ♡",
-    mensaje:`Ya vamos por el día 14 y cada día me gusta más consentirte. Hoy este detalle es para recordarte lo importante que eres para mí. 💗`
-  },
-
-  15: {
-    dia:15,
-    icono:"🎨",
-    titulo:"Puerta 15 - Un dibujo para ti ♡",
-    mensaje:`Nunca fui dibujante, pero desde que me dio la idea de dibujar, lo único que tuve en mente fue dibujarte a ti.
-
-En primera instancia no lo hice por miedo a que criticaras cómo hubiese quedado, pero desde que se lo platiqué a mi mamá, ella me apoyó y me dijo: "Dibújala, sí puedes".
-
-Mi idea siempre fue que te gustara y que quedara tal cual eres. Puede que no sea un muy buen dibujo y no soy dibujante profesional, pero por ti me convertiría en uno.
-
-Por eso lo puse en mi cuarto, para verte cada vez que me levanto. Te amo, mi amor. 💗`
-  },
-
-  16: {
-    dia:16,
-    icono:"🎟️",
-    titulo:"Puerta 16 - Ticket Especial ♡",
-    mensaje:`Hoy tú mandas. Tienes el poder de elegir cualquier lugar para que yo cumpla un reto especial pensado solo para ti. 💗✨`
-  },
-
-  17: {
-    dia:17,
-    icono:"🎬",
-    titulo:"Puerta 17 - Un video para ti ♡",
-    mensaje:`Preparé este videíto especialmente para ti, mi niña hermosa. Espero que te saque una sonrisa enorme. Te amo muchísimo. 💗✨`
-  },
-
-  18: {
-    dia:18,
-    icono:"🕯️",
-    titulo:"Puerta 18 - Tu velita de deseos ♡",
-    mensaje:`Pide un deseo, mi amor. Aquí tienes tu velita rosa para soplar y descubrir lo que siento por ti. 💗✨`
-  }
-
+const ZONA_HORARIA_NOVIA="America/Tegucigalpa";
+const decoraciones=["🎀","💗","🎁","🌸","🐱","💕","⭐","🧸","💝","🌷","🎀","💖","🎁","🐱","✨","💗","🎄"];
+const diasPreparados=new Set([8,9,10,11,12,13,14,15,16,17,18]);
+const sorpresas={
+  8:{dia:8,icono:"💌",titulo:"Día 1 - Mi niña Daniela ♡",mensaje:`Hoy empieza la misión: hacer que diciembre sea igual de bonito que tú. Espera… que esto apenas arranca. 💗\n\nQuiero decirte lo mucho que te amo y lo mucho que deseo tenerte a mi lado.\n\nNo soy tan expresivo, pero sabes que tú me has enseñado a serlo. Tú sacas esa parte de mí.\n\nPor lo linda que eres, quiero que sepas que estoy muy feliz de compartir contigo esta Navidad juntos.\n\nDurante los próximos días te diré todas las razones por las que quiero que te quedes conmigo para siempre.\n\nTe amo mucho, mi amor. Cada día te pones más linda. ❤️\n\nATT: Ángel ♡`},
+  9:{dia:9,icono:"🧩",titulo:"Puerta 9 - Querida doctora ♡",mensaje:`Querida doctora:\n\nAquí un recuerdito de nosotros; ármalo y ve lo preciosos que nos vemos.\nTe amo mucho.`},
+  10:{dia:10,icono:"🥞",titulo:"Puerta 10 - Buenos días, mi amor ♡",mensaje:`Buenos días, mi amor. Hoy empieza el día con energía porque el desayuno corre por mi cuenta. ¡Te amo!\n\nCon lo que te gusta ♡`},
+  11:{dia:11,icono:"🫂",titulo:"Puerta 11 - Para ti ♡",mensaje:`Hoy no hay algo material, pero sí un abrazo gigante. 💗`},
+  12:{dia:12,icono:"🎶",titulo:"Puerta 12 - Para ti, Preciosa ♡",mensaje:`Te dejo esta canción, Preciosa. Contigo pierdo la cabeza y mi sueño favorito sigue siendo mimarte los cachetitos, blanquita... y follarte ese culo, mi amor. 💗🔥`},
+  13:{dia:13,icono:"♏",titulo:"Puerta 13 - Escorpio ♏✨",mensaje:`Escorpio ♏✨\n\nHoy los astros dicen que te verás hermosa sin esfuerzo, como siempre, porque estás bien preciosa y tienes una luz que enamora. Que hoy te sobren motivos para sonreír y muchos cariñitos que te recuerden lo mucho que vales. 💗`},
+  14:{dia:14,icono:"⭐",titulo:"Puerta 14 - Para ti, mi amor ♡",mensaje:`Ya vamos por el día 14 y cada día me gusta más consentirte. Hoy este detalle es para recordarte lo importante que eres para mí. 💗`},
+  15:{dia:15,icono:"🎨",titulo:"Puerta 15 - Un dibujo para ti ♡",mensaje:`Nunca fui dibujante, pero desde que me dio la idea de dibujar, lo único que tuve en mente fue dibujarte a ti.\n\nEn primera instancia no lo hice por miedo a que criticaras cómo hubiese quedado, pero desde que se lo platiqué a mi mamá, ella me apoyó y me dijo: "Dibújala, sí puedes".\n\nMi idea siempre fue que te gustara y que quedara tal cual eres. Puede que no sea un muy buen dibujo y no soy dibujante profesional, pero por ti me convertiría en uno.\n\nPor eso lo puse en mi cuarto, para verte cada vez que me levanto. Te amo, mi amor. 💗`},
+  16:{dia:16,icono:"🎟️",titulo:"Puerta 16 - Ticket Especial ♡",mensaje:`Hoy tú mandas. Tienes el poder de elegir cualquier lugar para que yo cumpla un reto especial pensado solo para ti. 💗✨`},
+  17:{dia:17,icono:"🎬",titulo:"Puerta 17 - Un video para ti ♡",mensaje:`Preparé este videíto especialmente para ti, mi niña hermosa. Espero que te saque una sonrisa enorme. Te amo muchísimo. 💗✨`},
+  18:{dia:18,icono:"🕯️",titulo:"Puerta 18 - Tu velita de deseos ♡",mensaje:`Pide un deseo, mi amor. Aquí tienes tu velita rosa para soplar y descubrir lo que siento por ti. 💗✨`}
 };
 
-function obtenerFechaHonduras() {
+const fechaApertura=dia=>Date.UTC(2026,11,dia,6,0,0);
+const puedeAbrir=dia=>diasPreparados.has(dia)&&Boolean(sorpresas[dia])&&(dia<=18||Date.now()>=fechaApertura(dia));
 
-  const partes = new Intl.DateTimeFormat("en-GB", {
-    timeZone:ZONA_HORARIA_NOVIA,
-    year:"numeric",
-    month:"2-digit",
-    day:"2-digit",
-    hour:"2-digit",
-    minute:"2-digit",
-    second:"2-digit",
-    hourCycle:"h23"
-  }).formatToParts(new Date());
-
-  const valor = tipo =>
-    Number(partes.find(p => p.type === tipo).value);
-
-  return {
-    anio:valor("year"),
-    mes:valor("month"),
-    dia:valor("day"),
-    hora:valor("hour"),
-    minuto:valor("minute"),
-    segundo:valor("second")
-  };
+function tiempoRestante(dia){
+  const dif=fechaApertura(dia)-Date.now();
+  if(dif<=0)return null;
+  const s=Math.floor(dif/1000),d=Math.floor(s/86400),h=Math.floor((s%86400)/3600),m=Math.floor((s%3600)/60),seg=s%60;
+  return `${d}d ${String(h).padStart(2,"0")}:${String(m).padStart(2,"0")}:${String(seg).padStart(2,"0")}`;
 }
 
-// Medianoche exacta de Honduras (UTC-6 = 06:00 UTC) para los días 18 al 24 de diciembre de 2026
-function fechaApertura(dia) {
-  return Date.UTC(2026, 11, dia, 6, 0, 0);
-}
-
-function puedeAbrir(dia) {
-  if (!diasPreparados.has(dia) || !sorpresas[dia]) {
-    return false;
-  }
-
-  // Días 8 al 17 abiertos sin restricciones
-  if (dia <= 17) {
-    return true;
-  }
-
-  // Días 18 al 24 bloqueados hasta la fecha y hora exacta de Honduras
-  return Date.now() >= fechaApertura(dia);
-}
-
-function tiempoRestante(dia) {
-  const diferencia = fechaApertura(dia) - Date.now();
-
-  if (diferencia <= 0) return null;
-
-  const segundos = Math.floor(diferencia/1000);
-
-  const dias = Math.floor(segundos/86400);
-  const horas = Math.floor((segundos%86400)/3600);
-  const minutos = Math.floor((segundos%3600)/60);
-  const seg = segundos%60;
-
-  return `${dias}d ${String(horas).padStart(2,"0")}:` +
-         `${String(minutos).padStart(2,"0")}:` +
-         `${String(seg).padStart(2,"0")}`;
-}
-
-const calendario = document.getElementById("calendario");
-
-for(let dia=8;dia<=24;dia++) {
-
-  const indice=dia-8;
-
+const calendario=document.getElementById("calendario");
+for(let dia=8;dia<=24;dia++){
   const puerta=document.createElement("button");
-
   puerta.className="puerta";
   puerta.id=`puerta-${dia}`;
-
-  puerta.innerHTML=`
-    <span class="icono">${decoraciones[indice]}</span>
-    <span class="numero">${dia}</span>
-    <span class="estado" id="estado-${dia}">BLOQUEADO 🔒</span>
-    <span class="contador" id="contador-${dia}">🎀</span>
-  `;
-
+  puerta.innerHTML=`<span class="icono">${decoraciones[dia-8]}</span><span class="numero">${dia}</span><span class="estado" id="estado-${dia}">BLOQUEADO 🔒</span><span class="contador" id="contador-${dia}">🎀</span>`;
   calendario.appendChild(puerta);
-
 }
 
-function actualizarContadores() {
-
-  for(let dia=8;dia<=24;dia++) {
-
-    const puerta=document.getElementById(`puerta-${dia}`);
-    const contador=document.getElementById(`contador-${dia}`);
-    const estado=document.getElementById(`estado-${dia}`);
-
-    const disponible=puedeAbrir(dia);
-
-    if(disponible) {
-
-      contador.textContent="🎀 Disponible";
-      estado.textContent="ABRIR 💗";
-
-      puerta.disabled=false;
-
-      puerta.onclick=()=>{
-        abrirSorpresa(sorpresas[dia]);
-      };
-
-    } else {
-
-      const restante=tiempoRestante(dia);
-
-      puerta.disabled=true;
-      puerta.onclick=null;
-
-      estado.textContent="BLOQUEADO 🔒";
-
-      contador.textContent=restante
-        ? `⏳ ${restante}`
-        : "🎀 Próximamente";
-
+function actualizarContadores(){
+  for(let dia=8;dia<=24;dia++){
+    const puerta=document.getElementById(`puerta-${dia}`),contador=document.getElementById(`contador-${dia}`),estado=document.getElementById(`estado-${dia}`);
+    if(puedeAbrir(dia)){
+      contador.textContent="🎀 Disponible";estado.textContent="ABRIR 💗";puerta.disabled=false;
+      puerta.onclick=()=>abrirSorpresa(sorpresas[dia]);
+    }else{
+      const rest=tiempoRestante(dia);
+      puerta.disabled=true;puerta.onclick=null;estado.textContent="BLOQUEADO 🔒";
+      contador.textContent=rest?`⏳ ${rest}`:"🎀 Próximamente";
     }
-
   }
-
 }
-
 actualizarContadores();
 setInterval(actualizarContadores,1000);
 
-function abrirSorpresa(sorpresa) {
-
-  if(!sorpresa || !puedeAbrir(sorpresa.dia)) return;
-
-  const modal=document.getElementById("modal");
-  const puerta=document.getElementById("puertaDia");
-
-  const contenedor=document.getElementById("puertaDiaContenedor");
-  const detalle=document.getElementById("detalleSorpresa");
-
-  const aviso=document.getElementById("avisoPuerta");
-
-  modal.classList.add("activo");
-
-  puerta.classList.remove("abierta");
-
-  contenedor.style.display="block";
-  detalle.style.display="none";
-
-  puerta.onclick=null;
-  puerta.disabled=false;
-
-  aviso.textContent="Toca para descubrir tu sorpresa 💗";
-
+function abrirSorpresa(sorpresa){
+  if(!sorpresa||!puedeAbrir(sorpresa.dia))return;
+  const modal=document.getElementById("modal"),puerta=document.getElementById("puertaDia"),contenedor=document.getElementById("puertaDiaContenedor"),detalle=document.getElementById("detalleSorpresa"),aviso=document.getElementById("avisoPuerta");
+  modal.classList.add("activo");puerta.classList.remove("abierta");contenedor.style.display="block";detalle.style.display="none";puerta.disabled=false;aviso.textContent="Toca para descubrir tu sorpresa 💗";
   puerta.onclick=()=>{
-
-    if(!puedeAbrir(sorpresa.dia)) return;
-
-    puerta.onclick=null;
-    puerta.classList.add("abierta");
-
-    aviso.textContent="¡Una sorpresa solo para ti! 💕";
-
+    if(!puedeAbrir(sorpresa.dia))return;
+    puerta.onclick=null;puerta.classList.add("abierta");aviso.textContent="¡Una sorpresa solo para ti! 💕";
     setTimeout(()=>{
-
-      contenedor.style.display="none";
-      detalle.style.display="block";
-
-      document.getElementById("modalIcono").textContent=
-        sorpresa.icono;
-
-      document.getElementById("modalTitulo").textContent=
-        sorpresa.titulo;
-
-      document.getElementById("modalMensaje").textContent=
-        sorpresa.mensaje;
-
-      const extra9 = document.getElementById("extraPuerta9");
-      const extra12 = document.getElementById("extraPuerta12");
-      const iframe12 = document.getElementById("iframeCancion12");
-      const extra15 = document.getElementById("extraPuerta15");
-      const extra16 = document.getElementById("extraPuerta16");
-      const extra17 = document.getElementById("extraPuerta17");
-      const video17 = document.getElementById("videoSorpresa17");
-      const extra18 = document.getElementById("extraPuerta18");
-
-      if(sorpresa.dia === 9) {
-        extra9.style.display = "block";
-        reiniciarPuzzle();
-        requestAnimationFrame(() => inicializarNeblina());
-      } else {
-        extra9.style.display = "none";
-      }
-
-      if(sorpresa.dia === 12) {
-        extra12.style.display = "block";
-        iframe12.src = "https://www.youtube.com/embed/c2Z97K_0igw?rel=0";
-      } else {
-        extra12.style.display = "none";
-        iframe12.src = "";
-      }
-
-      if(sorpresa.dia === 15) {
-        extra15.style.display = "block";
-      } else {
-        extra15.style.display = "none";
-      }
-
-      if(sorpresa.dia === 16) {
-        extra16.style.display = "block";
-        cargarEstadoTicket16();
-      } else {
-        extra16.style.display = "none";
-      }
-
-      if(sorpresa.dia === 17) {
-        extra17.style.display = "block";
-        video17.currentTime = 0;
-      } else {
-        extra17.style.display = "none";
-        video17.pause();
-      }
-
-      if(sorpresa.dia === 18) {
-        extra18.style.display = "block";
-        reiniciarVela18();
-      } else {
-        extra18.style.display = "none";
-      }
-
+      contenedor.style.display="none";detalle.style.display="block";
+      document.getElementById("modalIcono").textContent=sorpresa.icono;
+      document.getElementById("modalTitulo").textContent=sorpresa.titulo;
+      document.getElementById("modalMensaje").textContent=sorpresa.mensaje;
+      const iframe12=document.getElementById("iframeCancion12"),video17=document.getElementById("videoSorpresa17");
+      document.getElementById("extraPuerta9").style.display=sorpresa.dia===9?"block":"none";
+      document.getElementById("extraPuerta12").style.display=sorpresa.dia===12?"block":"none";
+      document.getElementById("extraPuerta15").style.display=sorpresa.dia===15?"block":"none";
+      document.getElementById("extraPuerta16").style.display=sorpresa.dia===16?"block":"none";
+      document.getElementById("extraPuerta17").style.display=sorpresa.dia===17?"block":"none";
+      document.getElementById("extraPuerta18").style.display=sorpresa.dia===18?"block":"none";
+      iframe12.src=sorpresa.dia===12?"https://www.youtube.com/embed/c2Z97K_0igw?rel=0":"";
+      if(sorpresa.dia===9){reiniciarPuzzle();requestAnimationFrame(inicializarNeblina);}
+      if(sorpresa.dia===16)cargarEstadoTicket16();
+      if(sorpresa.dia===17)video17.currentTime=0;else video17.pause();
+      if(sorpresa.dia===18)reiniciarVela18();
     },1100);
-
   };
-
 }
 
-function reiniciarVela18() {
-  const llama = document.getElementById("llamaVela18");
-  const humo = document.getElementById("humoVela18");
-  const caja = document.getElementById("cajaDeseo18");
-  const btn = document.getElementById("btnDeseo18");
-  const input = document.getElementById("inputDeseo18");
-  const textoDeseo = document.getElementById("textoDeseo18");
-
-  llama.classList.remove("apagada");
-  humo.classList.remove("activo");
-  caja.style.display = "none";
-  btn.style.display = "block";
-  input.style.display = "block";
-
-  const guardado = localStorage.getItem("deseo18_guardado") || "";
-  input.value = guardado;
-  textoDeseo.textContent = "";
+function reiniciarVela18(){
+  const llama=document.getElementById("llamaVela18"),humo=document.getElementById("humoVela18"),caja=document.getElementById("cajaDeseo18"),btn=document.getElementById("btnDeseo18"),input=document.getElementById("inputDeseo18");
+  llama.classList.remove("apagada");humo.classList.remove("activo");caja.style.display="none";btn.style.display="block";input.style.display="block";
+  input.value=localStorage.getItem("deseo18_guardado")||"";document.getElementById("textoDeseo18").textContent="";
 }
 
-function pedirDeseo18() {
-  const llama = document.getElementById("llamaVela18");
-  const humo = document.getElementById("humoVela18");
-  const caja = document.getElementById("cajaDeseo18");
-  const btn = document.getElementById("btnDeseo18");
-  const input = document.getElementById("inputDeseo18");
-  const textoDeseo = document.getElementById("textoDeseo18");
-
-  const deseo = input.value.trim();
-  localStorage.setItem("deseo18_guardado", deseo);
-
-  llama.classList.add("apagada");
-  humo.classList.add("activo");
-
-  textoDeseo.textContent = deseo
-    ? `Tu deseo pedido: "${deseo}" ✨`
-    : "Tu deseo secreto quedó guardado en las estrellas ✨";
-
-  btn.style.display = "none";
-  input.style.display = "none";
-
-  setTimeout(() => {
-    caja.style.display = "block";
-  }, 450);
+function pedirDeseo18(){
+  const input=document.getElementById("inputDeseo18"),deseo=input.value.trim();
+  localStorage.setItem("deseo18_guardado",deseo);
+  document.getElementById("llamaVela18").classList.add("apagada");
+  document.getElementById("humoVela18").classList.add("activo");
+  document.getElementById("textoDeseo18").textContent=deseo?`Tu deseo pedido: "${deseo}" ✨`:"Tu deseo secreto quedó guardado en las estrellas ✨";
+  document.getElementById("btnDeseo18").style.display="none";input.style.display="none";
+  setTimeout(()=>{document.getElementById("cajaDeseo18").style.display="block";},450);
 }
 
-function cargarEstadoTicket16() {
-  const estadoGuardado = localStorage.getItem("ticket16_canjeado");
-  const eleccionGuardada = localStorage.getItem("ticket16_eleccion") || "";
-  const input = document.getElementById("inputLugar16");
-  const btn = document.getElementById("btnCanjear16");
-  const msg = document.getElementById("estadoTicket16");
-
-  input.value = eleccionGuardada;
-
-  if (estadoGuardado === "true") {
-    btn.disabled = true;
-    btn.textContent = "✨ Ticket Activado ♡";
-    msg.textContent = eleccionGuardada
-      ? `¡Listo! Elección anotada: "${eleccionGuardada}" 💗`
-      : "¡Ticket activado! Hoy tú mandas, mi amor 💗";
-  } else {
-    btn.disabled = false;
-    btn.textContent = "💖 Activar Ticket Especial";
-    msg.textContent = "";
-  }
+function cargarEstadoTicket16(){
+  const canjeado=localStorage.getItem("ticket16_canjeado")==="true",eleccion=localStorage.getItem("ticket16_eleccion")||"",input=document.getElementById("inputLugar16"),btn=document.getElementById("btnCanjear16"),msg=document.getElementById("estadoTicket16");
+  input.value=eleccion;btn.disabled=canjeado;
+  btn.textContent=canjeado?"✨ Ticket Activado ♡":"💖 Activar Ticket Especial";
+  msg.textContent=canjeado?(eleccion?`¡Listo! Elección anotada: "${eleccion}" 💗`:"¡Ticket activado! Hoy tú mandas, mi amor 💗"):"";
 }
 
-function canjearTicket16() {
-  const input = document.getElementById("inputLugar16");
-  const btn = document.getElementById("btnCanjear16");
-  const msg = document.getElementById("estadoTicket16");
-  const eleccion = input.value.trim();
-
-  localStorage.setItem("ticket16_canjeado", "true");
-  localStorage.setItem("ticket16_eleccion", eleccion);
-
-  btn.disabled = true;
-  btn.textContent = "✨ Ticket Activado ♡";
-  msg.textContent = eleccion
-    ? `¡Ticket activado! Elegiste: "${eleccion}" — ¡reto aceptado! 💗`
-    : "¡Ticket activado! Hoy tú eliges el lugar y el reto 💗";
+function canjearTicket16(){
+  const eleccion=document.getElementById("inputLugar16").value.trim();
+  localStorage.setItem("ticket16_canjeado","true");localStorage.setItem("ticket16_eleccion",eleccion);
+  document.getElementById("btnCanjear16").disabled=true;
+  document.getElementById("btnCanjear16").textContent="✨ Ticket Activado ♡";
+  document.getElementById("estadoTicket16").textContent=eleccion?`¡Ticket activado! Elegiste: "${eleccion}" — ¡reto aceptado! 💗`:"¡Ticket activado! Hoy tú eliges el lugar y el reto 💗";
 }
 
-function cerrarModal() {
+function cerrarModal(){
   document.getElementById("modal").classList.remove("activo");
-  document.getElementById("iframeCancion12").src = "";
-  const video17 = document.getElementById("videoSorpresa17");
-  if (video17) video17.pause();
+  document.getElementById("iframeCancion12").src="";
+  const v=document.getElementById("videoSorpresa17");if(v)v.pause();
 }
 
-document.getElementById("puertaEntrada").onclick=function() {
-
+document.getElementById("puertaEntrada").onclick=function(){
   this.classList.add("abierta");
-
-  setTimeout(()=>{
-
-    document.getElementById("pantallaEntrada").style.display="none";
-
-  },1100);
-
+  setTimeout(()=>{document.getElementById("pantallaEntrada").style.display="none";},1100);
 };
+document.getElementById("modal").addEventListener("click",e=>{if(e.target.id==="modal")cerrarModal();});
 
-document.getElementById("modal").addEventListener("click",e=>{
-
-  if(e.target.id==="modal") {
-    cerrarModal();
-  }
-
-});
-
-const TOTAL_PIEZAS = 16;
-let ordenActual = [];
-let piezaSeleccionada = null;
-let movimientosPuzzle = 0;
-
-function mezclarArray(arr) {
-  const copia = [...arr];
-  for (let i = copia.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [copia[i], copia[j]] = [copia[j], copia[i]];
-  }
-  return copia;
+const TOTAL_PIEZAS=16;let ordenActual=[],piezaSeleccionada=null,movimientosPuzzle=0;
+function mezclarArray(arr){
+  const c=[...arr];
+  for(let i=c.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[c[i],c[j]]=[c[j],c[i]];}
+  return c;
 }
-
-function reiniciarPuzzle() {
-  piezaSeleccionada = null;
-  movimientosPuzzle = 0;
-  document.getElementById("fotoArmadaPreview").style.display = "none";
-
-  const resuelto = Array.from({ length: TOTAL_PIEZAS }, (_, i) => i);
-  do {
-    ordenActual = mezclarArray(resuelto);
-  } while (ordenActual.every((val, idx) => val === idx));
-
-  renderizarPuzzle();
-  actualizarEstadoPuzzle();
+function reiniciarPuzzle(){
+  piezaSeleccionada=null;movimientosPuzzle=0;document.getElementById("fotoArmadaPreview").style.display="none";
+  const r=Array.from({length:TOTAL_PIEZAS},(_,i)=>i);
+  do{ordenActual=mezclarArray(r);}while(ordenActual.every((v,i)=>v===i));
+  renderizarPuzzle();actualizarEstadoPuzzle();
 }
-
-function renderizarPuzzle() {
-  const grid = document.getElementById("puzzleGrid");
-  grid.innerHTML = "";
-
-  ordenActual.forEach((piezaOriginalIdx, posicionActualIdx) => {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "pieza";
-    if (piezaSeleccionada === posicionActualIdx) {
-      btn.classList.add("seleccionada");
-    }
-
-    const fila = Math.floor(piezaOriginalIdx / 4);
-    const col = piezaOriginalIdx % 4;
-    const posX = (col / 3) * 100;
-    const posY = (fila / 3) * 100;
-
-    btn.style.backgroundImage = 'url("Screenshot_20261208_160410_Gallery.jpg")';
-    btn.style.backgroundPosition = `${posX}% ${posY}%`;
-
-    btn.onclick = () => manejarClickPieza(posicionActualIdx);
-    grid.appendChild(btn);
+function renderizarPuzzle(){
+  const grid=document.getElementById("puzzleGrid");grid.innerHTML="";
+  ordenActual.forEach((orig,pos)=>{
+    const btn=document.createElement("button");btn.type="button";btn.className="pieza"+(piezaSeleccionada===pos?" seleccionada":"");
+    btn.style.backgroundImage='url("Screenshot_20261208_160410_Gallery.jpg")';
+    btn.style.backgroundPosition=`${((orig%4)/3)*100}% ${(Math.floor(orig/4)/3)*100}%`;
+    btn.onclick=()=>manejarClickPieza(pos);grid.appendChild(btn);
   });
 }
-
-function manejarClickPieza(idx) {
-  if (piezaSeleccionada === null) {
-    piezaSeleccionada = idx;
-    renderizarPuzzle();
-    return;
-  }
-
-  if (piezaSeleccionada === idx) {
-    piezaSeleccionada = null;
-    renderizarPuzzle();
-    return;
-  }
-
-  [ordenActual[piezaSeleccionada], ordenActual[idx]] = [ordenActual[idx], ordenActual[piezaSeleccionada]];
-  piezaSeleccionada = null;
-  movimientosPuzzle++;
-
-  renderizarPuzzle();
-  actualizarEstadoPuzzle();
+function manejarClickPieza(idx){
+  if(piezaSeleccionada===null){piezaSeleccionada=idx;renderizarPuzzle();return;}
+  if(piezaSeleccionada!==idx){[ordenActual[piezaSeleccionada],ordenActual[idx]]=[ordenActual[idx],ordenActual[piezaSeleccionada]];movimientosPuzzle++;}
+  piezaSeleccionada=null;renderizarPuzzle();actualizarEstadoPuzzle();
+}
+function actualizarEstadoPuzzle(){
+  const ok=ordenActual.reduce((a,v,i)=>a+(v===i?1:0),0),el=document.getElementById("puzzleEstado");
+  if(ok===TOTAL_PIEZAS){el.textContent=`¡Lo lograste, mi doctora preciosa! ✨ (${movimientosPuzzle} movimientos)`;document.getElementById("fotoArmadaPreview").style.display="block";}
+  else el.textContent=`Piezas encajadas: ${ok}/${TOTAL_PIEZAS} · Movimientos: ${movimientosPuzzle}`;
 }
 
-function piezasCorrectas() {
-  return ordenActual.reduce((acc, val, idx) => acc + (val === idx ? 1 : 0), 0);
-}
-
-function actualizarEstadoPuzzle() {
-  const correctas = piezasCorrectas();
-  const estadoEl = document.getElementById("puzzleEstado");
-
-  if (correctas === TOTAL_PIEZAS) {
-    estadoEl.textContent = `¡Lo lograste, mi doctora preciosa! ✨ (${movimientosPuzzle} movimientos)`;
-    document.getElementById("fotoArmadaPreview").style.display = "block";
-  } else {
-    estadoEl.textContent = `Piezas encajadas: ${correctas}/${TOTAL_PIEZAS} · Movimientos: ${movimientosPuzzle}`;
+function inicializarNeblina(){
+  const wrap=document.getElementById("valeNeblinaWrap"),canvas=document.getElementById("canvasNeblina"),hint=document.getElementById("hintNeblina");
+  canvas.classList.remove("limpiada");hint.classList.remove("oculto");
+  const rect=wrap.getBoundingClientRect(),ancho=Math.max(260,Math.floor(rect.width)),alto=Math.max(190,Math.floor(rect.height));
+  canvas.width=ancho;canvas.height=alto;
+  const ctx=canvas.getContext("2d");ctx.globalCompositeOperation="source-over";
+  const grad=ctx.createLinearGradient(0,0,ancho,alto);
+  grad.addColorStop(0,"rgba(244,236,255,0.96)");grad.addColorStop(.5,"rgba(255,240,248,0.97)");grad.addColorStop(1,"rgba(235,224,252,0.96)");
+  ctx.fillStyle=grad;ctx.fillRect(0,0,ancho,alto);
+  for(let i=0;i<28;i++){
+    const cx=Math.random()*ancho,cy=Math.random()*alto,r=28+Math.random()*45,nube=ctx.createRadialGradient(cx,cy,4,cx,cy,r);
+    nube.addColorStop(0,"rgba(255,255,255,0.65)");nube.addColorStop(1,"rgba(255,255,255,0)");
+    ctx.fillStyle=nube;ctx.beginPath();ctx.arc(cx,cy,r,0,Math.PI*2);ctx.fill();
   }
-}
-
-function inicializarNeblina() {
-  const wrap = document.getElementById("valeNeblinaWrap");
-  const canvas = document.getElementById("canvasNeblina");
-  const hint = document.getElementById("hintNeblina");
-
-  canvas.classList.remove("limpiada");
-  hint.classList.remove("oculto");
-
-  const rect = wrap.getBoundingClientRect();
-  const ancho = Math.max(260, Math.floor(rect.width));
-  const alto = Math.max(190, Math.floor(rect.height));
-
-  canvas.width = ancho;
-  canvas.height = alto;
-
-  const ctx = canvas.getContext("2d");
-  ctx.globalCompositeOperation = "source-over";
-
-  const grad = ctx.createLinearGradient(0, 0, ancho, alto);
-  grad.addColorStop(0, "rgba(244, 236, 255, 0.96)");
-  grad.addColorStop(0.5, "rgba(255, 240, 248, 0.97)");
-  grad.addColorStop(1, "rgba(235, 224, 252, 0.96)");
-  ctx.fillStyle = grad;
-  ctx.fillRect(0, 0, ancho, alto);
-
-  for (let i = 0; i < 28; i++) {
-    const cx = Math.random() * ancho;
-    const cy = Math.random() * alto;
-    const r = 28 + Math.random() * 45;
-    const nube = ctx.createRadialGradient(cx, cy, 4, cx, cy, r);
-    nube.addColorStop(0, "rgba(255, 255, 255, 0.65)");
-    nube.addColorStop(1, "rgba(255, 255, 255, 0)");
-    ctx.fillStyle = nube;
-    ctx.beginPath();
-    ctx.arc(cx, cy, r, 0, Math.PI * 2);
-    ctx.fill();
-  }
-
-  let limpiando = false;
-  let terminada = false;
-
-  function obtenerCoordenadas(e) {
-    const r = canvas.getBoundingClientRect();
-    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-    return {
-      x: ((clientX - r.left) / r.width) * canvas.width,
-      y: ((clientY - r.top) / r.height) * canvas.height
-    };
-  }
-
-  function limpiarEnPunto(e) {
-    if (terminada) return;
-    hint.classList.add("oculto");
-    const pt = obtenerCoordenadas(e);
-
-    ctx.save();
-    ctx.globalCompositeOperation = "destination-out";
-    const pincel = ctx.createRadialGradient(pt.x, pt.y, 6, pt.x, pt.y, 30);
-    pincel.addColorStop(0, "rgba(0, 0, 0, 1)");
-    pincel.addColorStop(0.7, "rgba(0, 0, 0, 0.75)");
-    pincel.addColorStop(1, "rgba(0, 0, 0, 0)");
-    ctx.fillStyle = pincel;
-    ctx.beginPath();
-    ctx.arc(pt.x, pt.y, 30, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
-
-    verificarPorcentajeLimpio();
-  }
-
-  function verificarPorcentajeLimpio() {
-    const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
-    let transparentes = 0;
-    let total = 0;
-
-    for (let i = 3; i < imgData.length; i += 64) {
-      total++;
-      if (imgData[i] < 90) transparentes++;
-    }
-
-    if (transparentes / total > 0.58) {
-      terminada = true;
-      canvas.classList.add("limpiada");
-    }
-  }
-
-  canvas.onpointerdown = e => {
-    limpiando = true;
-    limpiarEnPunto(e);
+  let limpiando=false,terminada=false;
+  const coords=e=>{
+    const r=canvas.getBoundingClientRect(),cx=e.touches?e.touches[0].clientX:e.clientX,cy=e.touches?e.touches[0].clientY:e.clientY;
+    return{x:((cx-r.left)/r.width)*canvas.width,y:((cy-r.top)/r.height)*canvas.height};
   };
-
-  canvas.onpointermove = e => {
-    if (!limpiando) return;
-    limpiarEnPunto(e);
+  const limpiar=e=>{
+    if(terminada)return;hint.classList.add("oculto");const pt=coords(e);
+    ctx.save();ctx.globalCompositeOperation="destination-out";
+    const p=ctx.createRadialGradient(pt.x,pt.y,6,pt.x,pt.y,30);
+    p.addColorStop(0,"rgba(0,0,0,1)");p.addColorStop(.7,"rgba(0,0,0,0.75)");p.addColorStop(1,"rgba(0,0,0,0)");
+    ctx.fillStyle=p;ctx.beginPath();ctx.arc(pt.x,pt.y,30,0,Math.PI*2);ctx.fill();ctx.restore();
+    const data=ctx.getImageData(0,0,canvas.width,canvas.height).data;let t=0,tot=0;
+    for(let i=3;i<data.length;i+=64){tot++;if(data[i]<90)t++;}
+    if(t/tot>.58){terminada=true;canvas.classList.add("limpiada");}
   };
-
-  window.addEventListener("pointerup", () => {
-    limpiando = false;
-  }, { once: false });
-
-  canvas.addEventListener("touchstart", e => {
-    e.preventDefault();
-    limpiando = true;
-    limpiarEnPunto(e);
-  }, { passive: false });
-
-  canvas.addEventListener("touchmove", e => {
-    e.preventDefault();
-    if (!limpiando) return;
-    limpiarEnPunto(e);
-  }, { passive: false });
+  canvas.onpointerdown=e=>{limpiando=true;limpiar(e);};
+  canvas.onpointermove=e=>{if(limpiando)limpiar(e);};
+  window.addEventListener("pointerup",()=>{limpiando=false;});
+  canvas.addEventListener("touchstart",e=>{e.preventDefault();limpiando=true;limpiar(e);},{passive:false});
+  canvas.addEventListener("touchmove",e=>{e.preventDefault();if(limpiando)limpiar(e);},{passive:false});
 }
-
 </script>
-
 </body>
 </html>
