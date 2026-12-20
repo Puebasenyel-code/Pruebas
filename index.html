@@ -9,6 +9,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 body{min-height:100vh;font-family:'Trebuchet MS',sans-serif;background:linear-gradient(145deg,#ffe4f0,#fff7fb,#f1e4ff);color:var(--text);overflow-x:hidden;transition:background .8s ease}
 body.modo-oscuro-19{background:#09030b}
+body.modo-kitty{background:linear-gradient(145deg,#ffd1e6,#fff0f7,#ffc2df)}
 button{font-family:inherit}
 .decoracion{position:fixed;pointer-events:none;z-index:0;opacity:.65;font-size:25px;transition:opacity .5s ease}
 body.modo-oscuro-19 .decoracion{opacity:0}
@@ -49,15 +50,23 @@ h1{margin-top:22px;font-size:clamp(29px,8vw,42px);color:#e75c9c;line-height:1.2}
 .modal{position:fixed;inset:0;background:#58243f99;display:none;justify-content:center;align-items:center;padding:18px;z-index:200;transition:background .8s ease}
 .modal.activo{display:flex}
 .modal.modal-estrellas{background:#060109}
+.modal.modal-kitty{background:radial-gradient(circle at 20% 20%,#ffe4f2 0%,#ffb8da 55%,#ff9ec9 100%)}
 .contenido-modal{position:relative;z-index:2;background:#fff7fb;width:100%;max-width:440px;max-height:90vh;overflow-y:auto;border:5px solid #fff;border-radius:28px;padding:27px 20px;box-shadow:0 10px 40px #63234244;animation:aparecer .3s ease;transition:background .6s ease,border-color .6s ease,box-shadow .6s ease,color .6s ease}
 .modal.modal-estrellas .contenido-modal{background:rgba(18,7,23,.82);border:2px solid rgba(255,130,190,.45);box-shadow:0 0 40px rgba(255,79,154,.28),inset 0 0 25px rgba(255,140,200,.12);color:#ffe4f1;backdrop-filter:blur(6px)}
 .modal.modal-estrellas .cerrar{background:rgba(255,105,180,.22);color:#ffcae3;border:1px solid rgba(255,140,200,.4)}
 .modal.modal-estrellas h2{color:#ff8cc6;text-shadow:0 0 12px rgba(255,105,180,.6)}
 .modal.modal-estrellas .mensaje{color:#fce2ee}
 .modal.modal-estrellas .boton{background:linear-gradient(90deg,#d9387d,#ff77b7);box-shadow:0 0 18px rgba(255,95,165,.45)}
-#capaEstrellas19{position:fixed;inset:0;pointer-events:none;z-index:1;display:none;overflow:hidden}
+.modal.modal-kitty .contenido-modal{background:rgba(255,244,250,.96);border:4px solid #ff9ec9;box-shadow:0 12px 35px rgba(224,78,146,.32),inset 0 0 20px rgba(255,182,213,.35)}
+.modal.modal-kitty h2{color:#df448c}
+.modal.modal-kitty .mensaje{color:#8c3b65}
+.modal.modal-kitty .boton{background:linear-gradient(90deg,#f05a9e,#ff8fc2);box-shadow:0 6px 18px rgba(240,90,158,.38)}
+#capaEstrellas19,#capaKitty{position:fixed;inset:0;pointer-events:none;z-index:1;display:none;overflow:hidden}
 .modal.modal-estrellas #capaEstrellas19{display:block}
+.modal.modal-kitty #capaKitty{display:block}
 .estrella-rosa{position:absolute;border-radius:50%;background:#ff9ed2;box-shadow:0 0 8px #ff4fa3,0 0 18px #ff8fd0;opacity:0;animation:destelloRosa var(--dur,3s) infinite ease-in-out var(--delay,0s)}
+.kitty-item{position:absolute;font-size:var(--tam,26px);opacity:.72;animation:flotarKitty var(--dur,4s) infinite ease-in-out var(--delay,0s);filter:drop-shadow(0 3px 6px rgba(231,92,156,.25))}
+@keyframes flotarKitty{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-14px) rotate(6deg)}}
 @keyframes destelloRosa{0%,100%{opacity:.12;transform:scale(.65)}50%{opacity:1;transform:scale(1.35)}}
 @keyframes aparecer{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:scale(1)}}
 .cerrar{position:absolute;right:13px;top:12px;border:none;background:#ffe0ed;color:#a64d79;border-radius:50%;width:35px;height:35px;font-size:22px;cursor:pointer;z-index:10}
@@ -125,6 +134,7 @@ h1{margin-top:22px;font-size:clamp(29px,8vw,42px);color:#e75c9c;line-height:1.2}
 .caja-deseo-revelado p:last-child{margin-bottom:0}
 .badge-deseo-18{background:#ffe3f0;color:#cf3f82;padding:9px 12px;border-radius:12px;font-size:13px;font-weight:bold;text-align:center;margin-top:10px}
 .tarjeta-noche-19{margin-top:14px;padding:16px;border-radius:18px;background:rgba(255,110,180,.08);border:1px solid rgba(255,150,205,.35);text-align:center;font-size:13.5px;color:#ffd1e8;line-height:1.6}
+.tarjeta-kitty-badge{margin-top:16px;padding:13px 15px;border-radius:18px;background:#ffe3f1;border:2px dashed #ff8fc2;text-align:center;font-size:13.5px;color:#b83b79;font-weight:bold;line-height:1.6}
 .capa-neblina{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;transition:opacity .6s ease;z-index:4}
 .capa-neblina:active{cursor:grabbing}.capa-neblina.limpiada{opacity:0;pointer-events:none}
 .hint-neblina{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);background:rgba(255,255,255,.88);color:#b64b80;font-size:11.5px;font-weight:bold;padding:4px 12px;border-radius:20px;z-index:5;pointer-events:none;white-space:nowrap;transition:opacity .4s ease}
@@ -158,6 +168,7 @@ h1{margin-top:22px;font-size:clamp(29px,8vw,42px);color:#e75c9c;line-height:1.2}
 
 <div class="modal" id="modal">
   <div id="capaEstrellas19"></div>
+  <div id="capaKitty"></div>
   <div class="contenido-modal">
     <button class="cerrar" onclick="cerrarModal()">×</button>
     <div id="puertaDiaContenedor" class="puerta-dia-contenedor">
@@ -243,6 +254,10 @@ h1{margin-top:22px;font-size:clamp(29px,8vw,42px);color:#e75c9c;line-height:1.2}
         </div>
       </div>
 
+      <div id="extraKitty" style="display:none">
+        <div class="tarjeta-kitty-badge">🎀🐱 Con todo mi amor para ti, mi Pepona preciosa 💗🎀</div>
+      </div>
+
       <div style="text-align:center"><button class="boton" onclick="cerrarModal()">Cerrar 💗</button></div>
     </div>
   </div>
@@ -251,7 +266,7 @@ h1{margin-top:22px;font-size:clamp(29px,8vw,42px);color:#e75c9c;line-height:1.2}
 <script>
 const ZONA_HORARIA_NOVIA="America/Tegucigalpa";
 const decoraciones=["🎀","💗","🎁","🌸","🐱","💕","⭐","🧸","💝","🌷","🎀","💖","🎁","🐱","✨","💗","🎄"];
-const diasPreparados=new Set([8,9,10,11,12,13,14,15,16,17,18,19]);
+const diasPreparados=new Set([8,9,10,11,12,13,14,15,16,17,18,19,20,21]);
 const sorpresas={
   8:{dia:8,icono:"💌",titulo:"Día 1 - Mi niña Daniela ♡",mensaje:`Hoy empieza la misión: hacer que diciembre sea igual de bonito que tú. Espera… que esto apenas arranca. 💗\n\nQuiero decirte lo mucho que te amo y lo mucho que deseo tenerte a mi lado.\n\nNo soy tan expresivo, pero sabes que tú me has enseñado a serlo. Tú sacas esa parte de mí.\n\nPor lo linda que eres, quiero que sepas que estoy muy feliz de compartir contigo esta Navidad juntos.\n\nDurante los próximos días te diré todas las razones por las que quiero que te quedes conmigo para siempre.\n\nTe amo mucho, mi amor. Cada día te pones más linda. ❤️\n\nATT: Ángel ♡`},
   9:{dia:9,icono:"🧩",titulo:"Puerta 9 - Querida doctora ♡",mensaje:`Querida doctora:\n\nAquí un recuerdito de nosotros; ármalo y ve lo preciosos que nos vemos.\nTe amo mucho.`},
@@ -264,11 +279,13 @@ const sorpresas={
   16:{dia:16,icono:"🎟️",titulo:"Puerta 16 - Ticket Especial ♡",mensaje:`Hoy tú mandas. Tienes el poder de elegir cualquier lugar para que yo cumpla un reto especial pensado solo para ti. 💗✨`},
   17:{dia:17,icono:"🎬",titulo:"Puerta 17 - Un video para ti ♡",mensaje:`Preparé este videíto especialmente para ti, mi niña hermosa. Espero que te saque una sonrisa enorme. Te amo muchísimo. 💗✨`},
   18:{dia:18,icono:"🕯️",titulo:"Puerta 18 - Tu velita de deseos ♡",mensaje:`Pide un deseo, mi amor. Aquí tienes tu velita rosa para soplar y descubrir lo que siento por ti. 💗✨`},
-  19:{dia:19,icono:"✨",titulo:"Puerta 19 - Feliz Día de la Mujer ♡",mensaje:`Feliz Día de la Mujer, mi amor.\n\nSé que hoy no es la fecha conmemorativa, pero tú eres esa mujer que hace que todos los días sean distintos y le das un toque tan delicioso a mi vida, bebé.\n\nTe amo muchísimo. Quiero comerte esa fruta fantástica que tienes… preñame. 🔥💗\n\nPero hoy también quiero que me digas en voz alta, en un audio:\n¿Qué te está pareciendo esta Navidad? Nada igual a la anterior, ¿o se te ha hecho aburrida?\n¿Qué te han parecido estos meses conmigo? ¿Sientes que te he impulsado a llevar tus días diferente?\n\nSé totalmente sincera: ¿te gusta o te aburre?, ¿qué te gusta y qué te disgusta de mí o de nosotros?, ¿qué es lo que amas y qué es lo que no?\n\nHoy es un espacio y un día solo para saber cómo te sientes y para hablar de nosotros con toda confianza.\n\nQuiero que sepas que te quiero mucho, PEPONA.\nMera pepa te cargas, mamota. ♡`}
+  19:{dia:19,icono:"✨",titulo:"Puerta 19 - Feliz Día de la Mujer ♡",mensaje:`Feliz Día de la Mujer, mi amor.\n\nSé que hoy no es la fecha conmemorativa, pero tú eres esa mujer que hace que todos los días sean distintos y le das un toque tan delicioso a mi vida, bebé.\n\nTe amo muchísimo. Quiero comerte esa fruta fantástica que tienes… preñame. 🔥💗\n\nPero hoy también quiero que me digas en voz alta, en un audio:\n¿Qué te está pareciendo esta Navidad? Nada igual a la anterior, ¿o se te ha hecho aburrida?\n¿Qué te han parecido estos meses conmigo? ¿Sientes que te he impulsado a llevar tus días diferente?\n\nSé totalmente sincera: ¿te gusta o te aburre?, ¿qué te gusta y qué te disgusta de mí o de nosotros?, ¿qué es lo que amas y qué es lo que no?\n\nHoy es un espacio y un día solo para saber cómo te sientes y para hablar de nosotros con toda confianza.\n\nQuiero que sepas que te quiero mucho, PEPONA.\nMera pepa te cargas, mamota. ♡`},
+  20:{dia:20,icono:"🎀",titulo:"Puerta 20 - Apéndice marginal (Langman)",mensaje:`Apéndice marginal — Langman (Edición para Yanssy Daniela Aguilar López)\n\nEn la termodinámica de la vida, ningún sistema complejo se construye sin fricción. Desde la morfogénesis más temprana —cuando un cúmulo celular apenas intuye su eje, atraviesa fases que parecen caóticas y transita hacia la arquitectura del feto— la biología demuestra que la diferenciación exige tensión. El Langman cartografía tejidos, gradientes y pliegues, pero omite la variable epistemológica más terca de este semestre: Yanssy Daniela Aguilar López sosteniendo el libro mientras su propio organismo roza el límite de la entropía.\n\nEn filosofía de la ciencia, se llama falsación burda confundir el ruido del entorno con la validez del sujeto. Que vale pija esos profesores que reducen un proceso humano a una métrica estrecha; su autoridad institucional no convierte una descalificación en ley natural. Y si en algún momento tú misma, Yanssy, te dices —entre el sarcasmo, el agotamiento o el vértigo del examen— que te pisaron en embrio, que eres una tonta, que eres dunda o que no eres inteligente, conviene aplicar una distinción rigurosa: una tarea puntual, un parcial o una entrega fallida no tiene nada que ver con tu desarrollo intelectual. Confundir el rendimiento momentáneo de una asignación con la capacidad cognitiva de Yanssy es un error categorial.\n\nA mí me vale madres lo que les parezca a ellos. La entropía acumulada tras desvelarse, quedarse dormida camino a una evaluación y aun así intentar sostener cada variable no refuta la inteligencia de Yanssy; evidencia un principio de conservación distinto: la persistencia. En ética aplicada, el mérito no se mide solo por la eficiencia lineal del resultado ni por una tarea aislada, sino por la resistencia frente al colapso.\n\nMe da gusto que quieras cambiar para bien, me llenas de orgullo, preciosa. Desde una ontología del devenir, Yanssy Daniela Aguilar López no es una estatua terminada ni un error de impresión: es un proceso en expansión. Aunque te digas dunda o tonta por molestar o por cansancio, el registro empírico que yo conservo es otro: mi Pepona, Yanssy, intentando sacar adelante todo lo que tiene enfrente, con su carácter, su desvelo y esa singularidad irrepetible.\n\nQuédate con esto como nota al pie de tu libro, aunque el Langman no lo contemple en su índice: la ciencia explica cómo se forma la materia, pero no agota el sentido de quien la estudia —ni una tarea define tu intelecto. No estás sola en ese desvelo, Yanssy; tu esfuerzo sí se nota, y me llena de orgullo que quieras cambiar para bien, preciosa.`},
+  21:{dia:21,icono:"🐱",titulo:"Puerta 21 - El espejo de lo que tú ves vs. lo que yo veo",mensaje:`En óptica, un espejo solo devuelve la luz que le llega; no dicta la verdad absoluta cuando quien mira está atravesada por un sesgo. Cuando tú, Yanssy, te miras y te dices que estás gordita, que tienes panza, que te pesa tener la panocha morenita, que eres dunda, que eres tonta o que no eres inteligente, estás midiendo tu cuerpo con una regla rota. La percepción propia, cuando está cargada de ruido, confunde un rasgo con un defecto y convierte una sombra en sentencia.\n\nDesde la filosofía de la encarnación y de la estética viva, un cuerpo no se juzga como un molde rígido sino como presencia real. A mí me enamora tu feminidad completa, tal cual es: tus cosas, lo tierna y lo linda que eres, tus enojos cuando algo te molesta, tu sonrisa que desarma cualquier día pesado y esa forma tan tuya de volver distintos los días con ese toque de todo que solo tú tienes. Lo que tú ves como motivo de duda o vergüenza, para mí es textura, carácter y verdad.\n\n• Panocha morenita: Me enamora tu panocha morenita; parece edición tostada de lujo, de esas que vienen con preorder agotado y que nadie más puede tocar hasta que llegue el envío oficial.\n• Panzita: Y esa panzita tuya es puro DLC de cariño: dicen que el espacio extra es para guardar postres, pero yo ya reservé el rincón donde me voy a acomodar.\n• Extra: Con ese combo de curvas, carácter y ganas, ya ni hace falta pedir tres deseos: el manual completo dice que con portarte bien ya desbloqueaste el final boss de la noche.\n\nFuiste fuerte ahí, sosteniendo lo tuyo sin pedir aplausos. Y quiero que lo tengas clarísimo: lo que te digo no es para mal ni para hundirte, es para bien. Pórtate bien, Yanssy; cuídate y mantente firme, porque cuando por fin nos veamos, el mayor regalo que la vida te puede dar —y que pienso cobrar con toda la intención— es tener mi pija dentro de ti. Pórtate bien por eso, preciosa, que aquí sigo esperando por ti.`}
 };
 
 const fechaApertura=dia=>Date.UTC(2026,11,dia,6,0,0);
-const puedeAbrir=dia=>diasPreparados.has(dia)&&Boolean(sorpresas[dia])&&(dia<=19||Date.now()>=fechaApertura(dia));
+const puedeAbrir=dia=>diasPreparados.has(dia)&&Boolean(sorpresas[dia])&&(dia<=21||Date.now()>=fechaApertura(dia));
 
 function tiempoRestante(dia){
   const dif=fechaApertura(dia)-Date.now();
@@ -290,6 +307,23 @@ function generarEstrellas19(){
     e.style.top=`${Math.random()*100}%`;
     e.style.setProperty("--dur",`${1.8+Math.random()*3.2}s`);
     e.style.setProperty("--delay",`${Math.random()*3}s`);
+    capa.appendChild(e);
+  }
+}
+
+function generarFondoKitty(){
+  const capa=document.getElementById("capaKitty");
+  if(capa.children.length>0)return;
+  const iconos=["🎀","🐱","💗","🌸","💕","✨","🐾","🍓"];
+  for(let i=0;i<36;i++){
+    const e=document.createElement("span");
+    e.className="kitty-item";
+    e.textContent=iconos[i%iconos.length];
+    e.style.left=`${Math.random()*94}%`;
+    e.style.top=`${Math.random()*94}%`;
+    e.style.setProperty("--tam",`${18+Math.random()*22}px`);
+    e.style.setProperty("--dur",`${2.6+Math.random()*3.4}s`);
+    e.style.setProperty("--delay",`${Math.random()*2.5}s`);
     capa.appendChild(e);
   }
 }
@@ -323,13 +357,16 @@ function abrirSorpresa(sorpresa){
   if(!sorpresa||!puedeAbrir(sorpresa.dia))return;
   const modal=document.getElementById("modal"),puerta=document.getElementById("puertaDia"),contenedor=document.getElementById("puertaDiaContenedor"),detalle=document.getElementById("detalleSorpresa"),aviso=document.getElementById("avisoPuerta");
   modal.classList.add("activo");
+  modal.classList.remove("modal-estrellas","modal-kitty");
+  document.body.classList.remove("modo-oscuro-19","modo-kitty");
   if(sorpresa.dia===19){
     generarEstrellas19();
     modal.classList.add("modal-estrellas");
     document.body.classList.add("modo-oscuro-19");
-  }else{
-    modal.classList.remove("modal-estrellas");
-    document.body.classList.remove("modo-oscuro-19");
+  }else if(sorpresa.dia===20||sorpresa.dia===21){
+    generarFondoKitty();
+    modal.classList.add("modal-kitty");
+    document.body.classList.add("modo-kitty");
   }
   puerta.classList.remove("abierta");contenedor.style.display="block";detalle.style.display="none";puerta.disabled=false;aviso.textContent="Toca para descubrir tu sorpresa 💗";
   puerta.onclick=()=>{
@@ -348,6 +385,7 @@ function abrirSorpresa(sorpresa){
       document.getElementById("extraPuerta17").style.display=sorpresa.dia===17?"block":"none";
       document.getElementById("extraPuerta18").style.display=sorpresa.dia===18?"block":"none";
       document.getElementById("extraPuerta19").style.display=sorpresa.dia===19?"block":"none";
+      document.getElementById("extraKitty").style.display=(sorpresa.dia===20||sorpresa.dia===21)?"block":"none";
       iframe12.src=sorpresa.dia===12?"https://www.youtube.com/embed/c2Z97K_0igw?rel=0":"";
       if(sorpresa.dia===9){reiniciarPuzzle();requestAnimationFrame(inicializarNeblina);}
       if(sorpresa.dia===16)cargarEstadoTicket16();
@@ -390,8 +428,8 @@ function canjearTicket16(){
 
 function cerrarModal(){
   const modal=document.getElementById("modal");
-  modal.classList.remove("activo","modal-estrellas");
-  document.body.classList.remove("modo-oscuro-19");
+  modal.classList.remove("activo","modal-estrellas","modal-kitty");
+  document.body.classList.remove("modo-oscuro-19","modo-kitty");
   document.getElementById("iframeCancion12").src="";
   const v=document.getElementById("videoSorpresa17");if(v)v.pause();
 }
