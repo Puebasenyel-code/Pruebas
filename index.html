@@ -267,6 +267,8 @@ h1{margin-top:22px;font-size:clamp(29px,8vw,42px);color:#e75c9c;line-height:1.2}
 const ZONA_HORARIA_NOVIA="America/Tegucigalpa";
 const decoraciones=["🎀","💗","🎁","🌸","🐱","💕","⭐","🧸","💝","🌷","🎀","💖","🎁","🐱","✨","💗","🎄"];
 const diasPreparados=new Set([8,9,10,11,12,13,14,15,16,17,18,19,20,21]);
+// Agrega aquí 22, 23 o 24 cuando quieras desbloquearlos manualmente
+const diasDesbloqueadosManual=new Set([]);
 const sorpresas={
   8:{dia:8,icono:"💌",titulo:"Día 1 - Mi niña Daniela ♡",mensaje:`Hoy empieza la misión: hacer que diciembre sea igual de bonito que tú. Espera… que esto apenas arranca. 💗\n\nQuiero decirte lo mucho que te amo y lo mucho que deseo tenerte a mi lado.\n\nNo soy tan expresivo, pero sabes que tú me has enseñado a serlo. Tú sacas esa parte de mí.\n\nPor lo linda que eres, quiero que sepas que estoy muy feliz de compartir contigo esta Navidad juntos.\n\nDurante los próximos días te diré todas las razones por las que quiero que te quedes conmigo para siempre.\n\nTe amo mucho, mi amor. Cada día te pones más linda. ❤️\n\nATT: Ángel ♡`},
   9:{dia:9,icono:"🧩",titulo:"Puerta 9 - Querida doctora ♡",mensaje:`Querida doctora:\n\nAquí un recuerdito de nosotros; ármalo y ve lo preciosos que nos vemos.\nTe amo mucho.`},
@@ -285,9 +287,14 @@ const sorpresas={
 };
 
 const fechaApertura=dia=>Date.UTC(2026,11,dia,6,0,0);
-const puedeAbrir=dia=>diasPreparados.has(dia)&&Boolean(sorpresas[dia])&&(dia<=21||Date.now()>=fechaApertura(dia));
+const puedeAbrir=dia=>{
+  if(!diasPreparados.has(dia)||!sorpresas[dia])return false;
+  if(dia<=21)return true;
+  return diasDesbloqueadosManual.has(dia);
+};
 
 function tiempoRestante(dia){
+  if(dia>=22)return null;
   const dif=fechaApertura(dia)-Date.now();
   if(dif<=0)return null;
   const s=Math.floor(dif/1000),d=Math.floor(s/86400),h=Math.floor((s%86400)/3600),m=Math.floor((s%3600)/60),seg=s%60;
@@ -346,7 +353,7 @@ function actualizarContadores(){
     }else{
       const rest=tiempoRestante(dia);
       puerta.disabled=true;puerta.onclick=null;estado.textContent="BLOQUEADO 🔒";
-      contador.textContent=rest?`⏳ ${rest}`:"🎀 Próximamente";
+      contador.textContent=dia>=22?"🔒 Por desbloquear":(rest?`⏳ ${rest}`:"🎀 Próximamente");
     }
   }
 }
