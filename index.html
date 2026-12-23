@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -145,7 +146,12 @@ h1{margin-top:22px;font-size:clamp(29px,8vw,42px);color:#e75c9c;line-height:1.2}
 .pistas-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
 .btn-pista{background:#240d34;border:1.5px solid #ff77b7;color:#ffe4f1;border-radius:12px;padding:10px 6px;font-size:12px;font-weight:bold;cursor:pointer}
 .btn-pista.encontrada{background:#ff4fa3;color:#fff;border-color:#ffd6ec}
-.visor-pista-22{background:#09020e;border:1px solid rgba(255,158,210,.35);border-radius:12px;padding:12px;font-size:13px;line-height:1.6;min-height:66px;margin-top:8px}
+.visor-pista-22{background:#09020e;border:1px solid rgba(255,158,210,.35);border-radius:12px;padding:12px;font-size:13px;line-height:1.6;min-height:66px;margin-top:8px;text-align:center}
+.clave-box-22{margin-top:12px;background:#1d0a2c;border:1px dashed rgba(255,158,210,.5);border-radius:12px;padding:12px;text-align:center}
+.clave-box-22 label{display:block;font-size:12px;color:#ffb4dc;margin-bottom:8px}
+.input-clave-22{width:100%;padding:9px 12px;border-radius:10px;border:1.5px solid #ff77b7;background:#09020e;color:#fff;font-family:'Courier New',monospace;font-size:14px;text-align:center;outline:none;margin-bottom:8px}
+.btn-validar-22{width:100%;border:none;border-radius:10px;padding:9px 14px;background:linear-gradient(90deg,#e75c9c,#ff77b7);color:#fff;font-weight:bold;font-size:13px;cursor:pointer}
+.error-clave-22{margin-top:8px;font-size:12.5px;font-weight:bold;color:#ff8ea8;min-height:18px}
 .cofre-22{display:none;margin-top:12px;padding:12px;border-radius:14px;background:rgba(255,119,183,.16);border:2px dashed #ff9ed2;font-size:13.5px;line-height:1.65;text-align:center}
 /* Día 23: Sello de cera + Comprobante oficial */
 .sobre-23-wrap{margin-top:14px;text-align:center}
@@ -289,7 +295,7 @@ h1{margin-top:22px;font-size:clamp(29px,8vw,42px);color:#e75c9c;line-height:1.2}
             <span id="contadorPistas22">PISTAS: 0/3</span>
           </div>
           <p style="font-size:12.5px;line-height:1.55;margin-bottom:10px;">
-            Caza de pistas: toca los 3 módulos para armar la clave y abrir el cofre de tu consola.
+            Caza de pistas: toca las 3 pistas, junta las letras y escribe la palabra clave abajo para abrir el cofre.
           </p>
           <div class="pistas-grid">
             <button type="button" class="btn-pista" id="pista22-1" onclick="revelarPista22(1)">Pista 1</button>
@@ -297,8 +303,14 @@ h1{margin-top:22px;font-size:clamp(29px,8vw,42px);color:#e75c9c;line-height:1.2}
             <button type="button" class="btn-pista" id="pista22-3" onclick="revelarPista22(3)">Pista 3</button>
           </div>
           <div class="visor-pista-22" id="visorPista22">Selecciona una pista para empezar la búsqueda...</div>
+          <div class="clave-box-22">
+            <label for="inputClave22">🔑 Escribe la palabra clave:</label>
+            <input type="text" id="inputClave22" class="input-clave-22" placeholder="Escribe aquí..." autocomplete="off">
+            <button type="button" class="btn-validar-22" onclick="validarClave22()">Desbloquear cofre</button>
+            <div class="error-clave-22" id="errorClave22"></div>
+          </div>
           <div class="cofre-22" id="cofre22">
-            🔓 <strong>CLAVE: PEPONA-22</strong><br>
+            🔓 <strong>¡Correcto! CLAVE: CACHETITOS</strong><br>
             Hasta en modo consola sigo eligiendo el mismo soundtrack para pensarte, mi amor. 💗
           </div>
           <div class="cancion-box" style="background:#1b0929;border-color:#ff77b7;margin-top:14px;">
@@ -361,7 +373,7 @@ const sorpresas={
   19:{dia:19,icono:"✨",titulo:"Puerta 19 - Feliz Día de la Mujer ♡",mensaje:`Feliz Día de la Mujer, mi amor.\n\nSé que hoy no es la fecha conmemorativa, pero tú eres esa mujer que hace que todos los días sean distintos y le das un toque tan delicioso a mi vida, bebé.\n\nTe amo muchísimo. Quiero comerte esa fruta fantástica que tienes… preñame. 🔥💗\n\nPero hoy también quiero que me digas en voz alta, en un audio:\n¿Qué te está pareciendo esta Navidad? Nada igual a la anterior, ¿o se te ha hecho aburrida?\n¿Qué te han parecido estos meses conmigo? ¿Sientes que te he impulsado a llevar tus días diferente?\n\nSé totalmente sincera: ¿te gusta o te aburre?, ¿qué te gusta y qué te disgusta de mí o de nosotros?, ¿qué es lo que amas y qué es lo que no?\n\nHoy es un espacio y un día solo para saber cómo te sientes y para hablar de nosotros con toda confianza.\n\nQuiero que sepas que te quiero mucho, PEPONA.\nMera pepa te cargas, mamota. ♡`},
   20:{dia:20,icono:"🎀",titulo:"Puerta 20 - Apéndice marginal (Langman)",mensaje:`Apéndice marginal — Langman (Edición para Yanssy Daniela Aguilar López)\n\nEn la termodinámica de la vida, ningún sistema complejo se construye sin fricción. Desde la morfogénesis más temprana —cuando un cúmulo celular apenas intuye su eje, atraviesa fases que parecen caóticas y transita hacia la arquitectura del feto— la biología demuestra que la diferenciación exige tensión. El Langman cartografía tejidos, gradientes y pliegues, pero omite la variable epistemológica más terca de este semestre: Yanssy Daniela Aguilar López sosteniendo el libro mientras su propio organismo roza el límite de la entropía.\n\nEn filosofía de la ciencia, se llama falsación burda confundir el ruido del entorno con la validez del sujeto. Que vale pija esos profesores que reducen un proceso humano a una métrica estrecha; su autoridad institucional no convierte una descalificación en ley natural. Y si en algún momento tú misma, Yanssy, te dices —entre el sarcasmo, el agotamiento o el vértigo del examen— que te pisaron en embrio, que eres una tonta, que eres dunda o que no eres inteligente, conviene aplicar una distinción rigurosa: una tarea puntual, un parcial o una entrega fallida no tiene nada que ver con tu desarrollo intelectual. Confundir el rendimiento momentáneo de una asignación con la capacidad cognitiva de Yanssy es un error categorial.\n\nA mí me vale madres lo que les parezca a ellos. La entropía acumulada tras desvelarse, quedarse dormida camino a una evaluación y aun así intentar sostener cada variable no refuta la inteligencia de Yanssy; evidencia un principio de conservación distinto: la persistencia. En ética aplicada, el mérito no se mide solo por la eficiencia lineal del resultado ni por una tarea aislada, sino por la resistencia frente al colapso.\n\nMe da gusto que quieras cambiar para bien, me llenas de orgullo, preciosa. Desde una ontología del devenir, Yanssy Daniela Aguilar López no es una estatua terminada ni un error de impresión: es un proceso en expansión. Aunque te digas dunda o tonta por molestar o por cansancio, el registro empírico que yo conservo es otro: mi Pepona, Yanssy, intentando sacar adelante todo lo que tiene enfrente, con su carácter, su desvelo y esa singularidad irrepetible.\n\nQuédate con esto como nota al pie de tu libro, aunque el Langman no lo contemple en su índice: la ciencia explica cómo se forma la materia, pero no agota el sentido de quien la estudia —ni una tarea define tu intelecto. No estás sola en ese desvelo, Yanssy; tu esfuerzo sí se nota, y me llena de orgullo que quieras cambiar para bien, preciosa.`},
   21:{dia:21,icono:"🐱",titulo:"Puerta 21 - El espejo de lo que tú ves vs. lo que yo veo",mensaje:`En óptica, un espejo solo devuelve la luz que le llega; no dicta la verdad absoluta cuando quien mira está atravesada por un sesgo. Cuando tú, Yanssy, te miras y te dices que estás gordita, que tienes panza, que te pesa tener la panocha morenita, que eres dunda, que eres tonta o que no eres inteligente, estás midiendo tu cuerpo con una regla rota. La percepción propia, cuando está cargada de ruido, confunde un rasgo con un defecto y convierte una sombra en sentencia.\n\nDesde la filosofía de la encarnación y de la estética viva, un cuerpo no se juzga como un molde rígido sino como presencia real. A mí me enamora tu feminidad completa, tal cual es: tus cosas, lo tierna y lo linda que eres, tus enojos cuando algo te molesta, tu sonrisa que desarma cualquier día pesado y esa forma tan tuya de volver distintos los días con ese toque de todo que solo tú tienes. Lo que tú ves como motivo de duda o vergüenza, para mí es textura, carácter y verdad.\n\n• Panocha morenita: Me enamora tu panocha morenita; parece edición tostada de lujo, de esas que vienen con preorder agotado y que nadie más puede tocar hasta que llegue el envío oficial.\n• Panzita: Y esa panzita tuya es puro DLC de cariño: dicen que el espacio extra es para guardar postres, pero yo ya reservé el rincón donde me voy a acomodar.\n• Extra: Con ese combo de curvas, carácter y ganas, ya ni hace falta pedir tres deseos: el manual completo dice que con portarte bien ya desbloqueaste el final boss de la noche.\n\nFuiste fuerte ahí, sosteniendo lo tuyo sin pedir aplausos. Y quiero que lo tengas clarísimo: lo que te digo no es para mal ni para hundirte, es para bien. Pórtate bien, Yanssy; cuídate y mantente firme, porque cuando por fin nos veamos, el mayor regalo que la vida te puede dar —y que pienso cobrar con toda la intención— es tener mi pija dentro de ti. Pórtate bien por eso, preciosa, que aquí sigo esperando por ti.`},
-  22:{dia:22,icono:"🕹️",titulo:"Puerta 22 - Caza de Pistas Retro ♡",mensaje:`Modo consola activado, mi amor. Encuentra las 3 pistas y escucha la misma canción que te dejé antes. 💗`},
+  22:{dia:22,icono:"🕹️",titulo:"Puerta 22 - Caza de Pistas Retro ♡",mensaje:`Modo consola activado, mi amor. Encuentra las 3 pistas, adivina la palabra clave y escucha la misma canción que te dejé antes. 💗`},
   23:{dia:23,icono:"🤍",titulo:"Puerta 23 - El elogio que nunca te había dicho ♡",mensaje:`El elogio que nunca te había dicho es este: cuando decidí hablarle a mi mamá de ti, no fue por cumplir ni por casualidad; fue porque desde el principio supe que quería quedarme contigo.\n\nEse es el porqué real de que quisiera que hablaras con ella y que supiera quién eres. No meto a cualquiera en mi vida ni en mi casa; si quise que te conociera, es por lo mucho que te amo y porque en serio te tomo en serio, mi amor. 💗`}
 };
 
@@ -490,15 +502,17 @@ function abrirSorpresa(sorpresa){
 
 let pistas22Vistas=new Set();
 const textosPistas22={
-  1:"🧩 Pista 1/3: Lo que más me gusta de ti no cabe en un cartucho; empieza con 'PE'.",
-  2:"📡 Pista 2/3: Sigue el sonido de la canción del Día 12... la clave continúa con 'PONA'.",
-  3:"🏁 Pista 3/3: Nivel completado. El cierre del código es '-22'."
+  1:"🧩 Pista 1/3 — Letra: A",
+  2:"📡 Pista 2/3 — Letra: I",
+  3:"🏁 Pista 3/3 — Letra: E"
 };
 function reiniciarPistas22(){
   pistas22Vistas=new Set();
   for(let i=1;i<=3;i++)document.getElementById(`pista22-${i}`).classList.remove("encontrada");
   document.getElementById("contadorPistas22").textContent="PISTAS: 0/3";
   document.getElementById("visorPista22").textContent="Selecciona una pista para empezar la búsqueda...";
+  document.getElementById("inputClave22").value="";
+  document.getElementById("errorClave22").textContent="";
   document.getElementById("cofre22").style.display="none";
 }
 function revelarPista22(n){
@@ -506,7 +520,18 @@ function revelarPista22(n){
   document.getElementById(`pista22-${n}`).classList.add("encontrada");
   document.getElementById("contadorPistas22").textContent=`PISTAS: ${pistas22Vistas.size}/3`;
   document.getElementById("visorPista22").textContent=textosPistas22[n];
-  if(pistas22Vistas.size===3)document.getElementById("cofre22").style.display="block";
+}
+function validarClave22(){
+  const val=document.getElementById("inputClave22").value.trim().toLowerCase();
+  const err=document.getElementById("errorClave22");
+  const cofre=document.getElementById("cofre22");
+  if(val==="cachetitos"){
+    err.textContent="";
+    cofre.style.display="block";
+  }else{
+    cofre.style.display="none";
+    err.textContent="❌ Error. Sigue intentando, mi amor.";
+  }
 }
 
 function reiniciarSello23(){
@@ -635,3 +660,6 @@ function inicializarNeblina(){
 </script>
 </body>
 </html>
+
+```
+
